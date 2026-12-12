@@ -70,7 +70,7 @@ export const ServiceIcon: React.FC<{ name?: string; className?: string }> = ({
 
 export const LoadingState: React.FC<{ label?: string }> = ({ label = 'তথ্য লোড হচ্ছে...' }) => (
   <div className="flex flex-col items-center justify-center py-16 px-4 text-center">
-    <div className="w-10 h-10 rounded-full border-4 border-[#FFE7DC] border-t-[#FF5A1F] animate-spin mb-3" />
+    <div className="w-10 h-10 rounded-full border-4 border-[#FFE7DC] border-t-[#5B14E8] animate-spin mb-3" />
     <p className="text-[#5A6470] text-sm font-medium">{label}</p>
   </div>
 );
@@ -161,7 +161,7 @@ export const WarrantyModal: React.FC<{ open: boolean; onClose: () => void }> = (
           <X className="w-5 h-5" />
         </button>
 
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#DFF1F5] text-[#0F4C5C] text-xs font-bold mb-3">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#DFF1F5] text-[#0F1448] text-xs font-bold mb-3">
           {settings.warrantySettings.title}
         </div>
         <h3 id="warranty-modal-title" className="font-heading text-2xl font-bold text-[#15181E] mb-2">
@@ -170,7 +170,7 @@ export const WarrantyModal: React.FC<{ open: boolean; onClose: () => void }> = (
         <p className="text-sm text-[#5A6470] mb-4">{settings.warrantySettings.summary}</p>
 
         <div className="bg-[#FFF4EC] rounded-xl p-4 border border-[#ECE6E0]">
-          <p className="text-xs font-bold uppercase tracking-wide text-[#FF5A1F] mb-2">
+          <p className="text-xs font-bold uppercase tracking-wide text-[#5B14E8] mb-2">
             শর্তাবলী (Terms &amp; Conditions)
           </p>
           <ul className="space-y-2.5 text-sm text-[#15181E]">
@@ -263,7 +263,7 @@ export const ReviewModal: React.FC<{ open: boolean; onClose: () => void }> = ({ 
               value={customerName}
               onChange={(e) => setCustomerName(e.target.value)}
               placeholder="আপনার পূর্ণ নাম"
-              className="w-full h-11 px-3.5 rounded-xl border border-[#ECE6E0] focus:border-[#FF5A1F] outline-none"
+              className="w-full h-11 px-3.5 rounded-xl border border-[#ECE6E0] focus:border-[#5B14E8] outline-none"
             />
           </div>
 
@@ -313,7 +313,7 @@ export const ReviewModal: React.FC<{ open: boolean; onClose: () => void }> = ({ 
                   >
                     <Star
                       className={`w-6 h-6 ${
-                        num <= rating ? 'fill-[#FF5A1F] text-[#FF5A1F]' : 'text-gray-300'
+                        num <= rating ? 'fill-[#5B14E8] text-[#5B14E8]' : 'text-gray-300'
                       }`}
                     />
                   </button>
@@ -341,7 +341,7 @@ export const ReviewModal: React.FC<{ open: boolean; onClose: () => void }> = ({ 
               value={comment}
               onChange={(e) => setComment(e.target.value)}
               placeholder="সার্ভিস ও টেকনিশিয়ানের কাজ কেমন ছিল লিখুন..."
-              className="w-full p-3.5 rounded-xl border border-[#ECE6E0] focus:border-[#FF5A1F] outline-none"
+              className="w-full p-3.5 rounded-xl border border-[#ECE6E0] focus:border-[#5B14E8] outline-none"
             />
           </div>
 
