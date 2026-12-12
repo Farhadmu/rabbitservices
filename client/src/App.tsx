@@ -1,6 +1,7 @@
 import React, { Suspense, lazy } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { ToastProvider } from './context/ToastContext';
+import { PreferencesProvider } from './context/PreferencesContext';
 import { SettingsProvider } from './context/SettingsContext';
 import { AuthProvider } from './context/AuthContext';
 import { PublicLayout } from './layouts/PublicLayout';
@@ -56,8 +57,9 @@ const AdminSettingsPage = lazy(() =>
 
 export function App() {
   return (
-    <ToastProvider>
-      <SettingsProvider>
+    <PreferencesProvider>
+      <ToastProvider>
+        <SettingsProvider>
         <AuthProvider>
           <BrowserRouter>
             <Suspense fallback={<LoadingState />}>
@@ -97,6 +99,7 @@ export function App() {
         </AuthProvider>
       </SettingsProvider>
     </ToastProvider>
+    </PreferencesProvider>
   );
 }
 

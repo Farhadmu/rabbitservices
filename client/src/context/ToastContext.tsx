@@ -47,7 +47,7 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
                 ? 'border-[#11603A]/30 bg-[#E3F6EA] text-[#11603A]'
                 : toast.type === 'error'
                 ? 'border-red-300 bg-red-50 text-red-800'
-                : 'border-[#0F4C5C]/25 bg-[#DFF1F5] text-[#0F4C5C]'
+                : 'border-[#0F1448]/25 bg-[#DFF1F5] text-[#0F1448]'
             }`}
           >
             {toast.type === 'success' && <CheckCircle2 className="w-5 h-5 shrink-0 mt-0.5" />}
