@@ -31,7 +31,7 @@ app.use(
 
 const allowedOrigins = env.clientUrl
   .split(',')
-  .map((o) => o.trim())
+  .map((o) => o.trim().replace(/\/+$/, ''))
   .filter(Boolean);
 
 app.use(

@@ -6,6 +6,7 @@ const { MongoMemoryServer } = require('mongodb-memory-server');
 
 process.env.NODE_ENV = 'test';
 process.env.JWT_SECRET = 'test_secret_rabbit_service_1234567890';
+process.env.SMTP_HOST = '';
 
 const app = require('../src/app');
 const { seedCatalogIfEmpty, seedAdminFromEnv } = require('../src/utils/seedData');
