@@ -231,7 +231,7 @@ export const AdminBookingsPage: React.FC = () => {
                     {b.technician ? `${b.technician.name} (${b.technician.technicianId})` : 'নির্ধারিত নয়'}
                   </td>
                   <td className="py-3 px-4">
-                    <span className="px-2.5 py-1 rounded-full bg-[#DFF1F5] text-[#0F4C5C] text-[11px] font-bold">
+                    <span className="px-2.5 py-1 rounded-full bg-[#DFF1F5] text-[#0F1448] text-[11px] font-bold">
                       {b.status}
                     </span>
                   </td>
@@ -265,7 +265,7 @@ export const AdminBookingsPage: React.FC = () => {
           <div className="w-full max-w-xl bg-white h-full overflow-y-auto p-6 space-y-6 shadow-2xl">
             <div className="flex items-center justify-between pb-4 border-b border-[#ECE6E0]">
               <div>
-                <p className="text-xs font-mono font-bold text-[#FF5A1F]">{activeBooking.bookingId}</p>
+                <p className="text-xs font-mono font-bold text-[#5B14E8]">{activeBooking.bookingId}</p>
                 <h3 className="font-heading font-bold text-xl">{activeBooking.service?.name}</h3>
               </div>
               <button
@@ -303,7 +303,7 @@ export const AdminBookingsPage: React.FC = () => {
             )}
 
             {/* 5-Day Warranty Status */}
-            <div className="p-4 rounded-2xl bg-[#DFF1F5] text-[#0F4C5C] text-xs space-y-1">
+            <div className="p-4 rounded-2xl bg-[#DFF1F5] text-[#0F1448] text-xs space-y-1">
               <div className="flex items-center gap-1.5 font-bold text-sm">
                 <ShieldCheck className="w-4 h-4" />
                 <span>৫ দিনের সার্ভিস গ্যারান্টি</span>

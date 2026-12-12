@@ -75,7 +75,7 @@ export const TrackBookingPage: React.FC = () => {
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <div className="text-center max-w-2xl mx-auto">
-          <p className="text-sm font-bold text-[#FF5A1F] mb-1">সুরক্ষিত বুকিং ট্র্যাকিং</p>
+          <p className="text-sm font-bold text-[#5B14E8] mb-1">সুরক্ষিত বুকিং ট্র্যাকিং</p>
           <h1 className="font-heading font-extrabold text-3xl sm:text-4xl text-[#15181E] mb-2">
             আপনার সার্ভিসের সর্বশেষ অবস্থা জানুন
           </h1>
@@ -128,7 +128,7 @@ export const TrackBookingPage: React.FC = () => {
           <div className="bg-white rounded-3xl border border-[#ECE6E0] p-6 sm:p-8 shadow-sm space-y-8">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[#ECE6E0]">
               <div>
-                <p className="text-xs font-mono font-bold text-[#0F4C5C]">{booking.bookingId}</p>
+                <p className="text-xs font-mono font-bold text-[#0F1448]">{booking.bookingId}</p>
                 <h2 className="font-heading font-bold text-2xl text-[#15181E]">
                   {booking.service?.name}
                 </h2>
@@ -142,7 +142,7 @@ export const TrackBookingPage: React.FC = () => {
                     ? 'bg-[#E3F6EA] text-[#11603A]'
                     : booking.status === 'Cancelled'
                     ? 'bg-red-100 text-red-700'
-                    : 'bg-[#FFE7DC] text-[#FF5A1F]'
+                    : 'bg-[#FFE7DC] text-[#5B14E8]'
                 }`}
               >
                 {booking.status}
@@ -160,12 +160,12 @@ export const TrackBookingPage: React.FC = () => {
                       key={st.status}
                       className={`p-4 rounded-2xl border ${
                         done
-                          ? 'bg-[#FFF4EC] border-[#FF5A1F]'
+                          ? 'bg-[#FFF4EC] border-[#5B14E8]'
                           : 'bg-gray-50 border-[#ECE6E0] opacity-65'
                       }`}
                     >
                       <Icon
-                        className={`w-6 h-6 mb-2 ${done ? 'text-[#FF5A1F]' : 'text-[#5A6470]'}`}
+                        className={`w-6 h-6 mb-2 ${done ? 'text-[#5B14E8]' : 'text-[#5A6470]'}`}
                       />
                       <p className="font-heading font-bold text-sm text-[#15181E]">{st.label}</p>
                     </div>
@@ -187,7 +187,7 @@ export const TrackBookingPage: React.FC = () => {
                       <strong>টেকনিশিয়ান আইডি:</strong>{' '}
                       <Link
                         to={`/team/${booking.technician.technicianId}`}
-                        className="text-[#FF5A1F] font-bold hover:underline"
+                        className="text-[#5B14E8] font-bold hover:underline"
                       >
                         {booking.technician.technicianId}
                       </Link>
@@ -202,7 +202,7 @@ export const TrackBookingPage: React.FC = () => {
                 className={`p-5 rounded-2xl border space-y-2 text-sm ${
                   warrantyStatus?.isActive
                     ? 'bg-[#E3F6EA] border-[#11603A]/30'
-                    : 'bg-[#DFF1F5]/50 border-[#0F4C5C]/20'
+                    : 'bg-[#DFF1F5]/50 border-[#0F1448]/20'
                 }`}
               >
                 <div className="flex items-center gap-2 font-heading font-bold text-lg text-[#15181E]">

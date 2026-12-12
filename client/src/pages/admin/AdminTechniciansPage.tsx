@@ -161,7 +161,7 @@ export const AdminTechniciansPage: React.FC = () => {
               {technicians.map((t) => (
                 <tr key={t._id}>
                   <td className="py-3 px-4">
-                    <p className="font-mono text-xs font-bold text-[#0F4C5C]">{t.technicianId}</p>
+                    <p className="font-mono text-xs font-bold text-[#0F1448]">{t.technicianId}</p>
                     <p className="font-semibold">{t.name}</p>
                     <p className="text-xs text-[#5A6470]">{t.phone}</p>
                   </td>
@@ -175,7 +175,7 @@ export const AdminTechniciansPage: React.FC = () => {
                         t.availabilityStatus === 'Active'
                           ? 'bg-[#E3F6EA] text-[#11603A]'
                           : t.availabilityStatus === 'Busy'
-                          ? 'bg-[#FFE7DC] text-[#FF5A1F]'
+                          ? 'bg-[#FFE7DC] text-[#5B14E8]'
                           : 'bg-gray-100 text-gray-600'
                       }`}
                     >
@@ -281,7 +281,7 @@ export const AdminTechniciansPage: React.FC = () => {
                     onClick={() => toggleCategory(c._id)}
                     className={`px-3 py-1 rounded-lg text-xs font-bold border ${
                       form.serviceCategories.includes(c._id)
-                        ? 'bg-[#0F4C5C] text-white border-[#0F4C5C]'
+                        ? 'bg-[#0F1448] text-white border-[#0F1448]'
                         : 'bg-white border-[#ECE6E0]'
                     }`}
                   >

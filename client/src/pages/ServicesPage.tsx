@@ -2,11 +2,13 @@ import React, { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Search, ArrowRight, CheckCircle2, Clock } from 'lucide-react';
 import { useSiteData } from '../context/SettingsContext';
+import { usePreferences } from '../context/PreferencesContext';
 import type { PropertyType } from '../types';
 import { EmptyState, LoadingState, PageMeta, ServiceIcon } from '../components/common/UiStates';
 
 export const ServicesPage: React.FC = () => {
   const { categories, services, loading } = useSiteData();
+  const { t } = usePreferences();
   const [searchParams, setSearchParams] = useSearchParams();
 
   const initialCat = searchParams.get('category') || 'all';
@@ -49,16 +51,34 @@ export const ServicesPage: React.FC = () => {
         description="Home Repair & Care, Property Maintenance & Support এবং New Construction & Installation—সব সার্ভিস দেখুন।"
       />
 
-      {/* Page Banner */}
-      <section className="bg-[#FFF4EC] border-b border-[#ECE6E0] py-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-sm font-bold text-[#FF5A1F] mb-1">সম্পূর্ণ সার্ভিস ক্যাটালগ</p>
-          <h1 className="font-heading font-extrabold text-3xl sm:text-4xl text-[#15181E] mb-3">
-            আপনার প্রপার্টির জন্য প্রয়োজনীয় সকল সার্ভিস
+      {/* Page Banner with Category-Matched Background */}
+      <section className="relative overflow-hidden bg-[#F7F4FF] dark:bg-[#0C0F1E] border-b border-[#E5E1F2] py-12 lg:py-16">
+        <div className="hidden lg:block absolute inset-0 pointer-events-none">
+          <img
+            src={
+              selectedCategory === 'property-maintenance-support'
+                ? '/hero-maintenance.jpg'
+                : selectedCategory === 'new-construction-installation'
+                ? '/hero-construction.jpg'
+                : selectedCategory === 'home-repair-care'
+                ? '/hero-repair.jpg'
+                : '/hero-banner.jpg'
+            }
+            alt="Rabbit Service Catalog"
+            className="w-full h-full object-cover object-[75%_center]"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#F7F4FF] via-[#F7F4FF]/88 via-45% to-transparent dark:from-[#0C0F1E] dark:via-[#0C0F1E]/88 dark:via-45% dark:to-transparent" />
+        </div>
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <p className="text-sm font-bold text-[#5B14E8] mb-1">{t('সম্পূর্ণ সার্ভিস ক্যাটালগ', 'Complete Service Catalog')}</p>
+          <h1 className="font-heading font-extrabold text-3xl sm:text-4xl text-[#15182B] mb-3">
+            {t('আপনার প্রপার্টির জন্য প্রয়োজনীয় সকল সার্ভিস', 'All Services for Homes & Properties')}
           </h1>
-          <p className="text-[#5A6470] max-w-2xl">
-            তিনটি মূল ক্যাটাগরিতে আমাদের ২৪+ সার্ভিস। প্রতিটি সার্ভিসের বিস্তারিত কাজের তালিকা ও অ্যাডমিন-নিয়ন্ত্রিত
-            ডেমো মূল্য দেখতে সার্ভিস কার্ডে ক্লিক করুন।
+          <p className="text-[#5A627A] max-w-2xl">
+            {t(
+              'তিনটি মূল ক্যাটাগরিতে আমাদের ২১টি সার্ভিস। প্রতিটি সার্ভিসের বিস্তারিত কাজের তালিকা ও অ্যাডমিন-নিয়ন্ত্রিত ডেমো মূল্য দেখতে সার্ভিস কার্ডে ক্লিক করুন।',
+              'Explore 21 specialized services across 3 core categories. Click any service card to view detailed tasks and sample pricing.'
+            )}
           </p>
         </div>
       </section>
@@ -74,7 +94,7 @@ export const ServicesPage: React.FC = () => {
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder="সার্ভিস খুঁজুন (যেমন: AC, Plumbing, Painting)..."
-                className="w-full h-11 pl-10 pr-4 rounded-xl border border-[#ECE6E0] focus:border-[#FF5A1F] outline-none text-sm"
+                className="w-full h-11 pl-10 pr-4 rounded-xl border border-[#ECE6E0] focus:border-[#5B14E8] outline-none text-sm"
               />
             </div>
 
@@ -86,8 +106,8 @@ export const ServicesPage: React.FC = () => {
                   onClick={() => updateFilter(selectedCategory, prop)}
                   className={`min-h-[40px] px-3.5 rounded-xl text-xs font-bold border transition-colors cursor-pointer ${
                     selectedProp === prop
-                      ? 'bg-[#0F4C5C] text-white border-[#0F4C5C]'
-                      : 'bg-white text-[#15181E] border-[#ECE6E0] hover:border-[#0F4C5C]'
+                      ? 'bg-[#0F1448] text-white border-[#0F1448]'
+                      : 'bg-white text-[#15181E] border-[#ECE6E0] hover:border-[#0F1448]'
                   }`}
                 >
                   {prop === 'all' ? 'সব প্রপার্টি' : prop}
@@ -102,7 +122,7 @@ export const ServicesPage: React.FC = () => {
               onClick={() => updateFilter('all', selectedProp)}
               className={`min-h-[40px] px-4 rounded-xl text-sm font-semibold transition-colors cursor-pointer ${
                 selectedCategory === 'all'
-                  ? 'bg-[#FF5A1F] text-white'
+                  ? 'bg-[#5B14E8] text-white'
                   : 'bg-[#FFF4EC] text-[#15181E] hover:bg-[#FFE7DC]'
               }`}
             >
@@ -115,7 +135,7 @@ export const ServicesPage: React.FC = () => {
                 onClick={() => updateFilter(cat.slug, selectedProp)}
                 className={`min-h-[40px] px-4 rounded-xl text-sm font-semibold transition-colors cursor-pointer ${
                   selectedCategory === cat.slug
-                    ? 'bg-[#FF5A1F] text-white'
+                    ? 'bg-[#5B14E8] text-white'
                     : 'bg-[#FFF4EC] text-[#15181E] hover:bg-[#FFE7DC]'
                 }`}
               >
@@ -155,20 +175,20 @@ export const ServicesPage: React.FC = () => {
                 <div key={svc._id} className="rabbit-card p-6 flex flex-col justify-between">
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-4">
-                      <span className="w-11 h-11 rounded-xl bg-[#FFE7DC] text-[#FF5A1F] flex items-center justify-center">
+                      <span className="w-11 h-11 rounded-xl bg-[#FFE7DC] text-[#5B14E8] flex items-center justify-center">
                         <ServiceIcon name={svc.icon} className="w-5 h-5" />
                       </span>
                       {cat && (
-                        <span className="text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#DFF1F5] text-[#0F4C5C]">
+                        <span className="text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#DFF1F5] text-[#0F1448]">
                           {cat.nameEn}
                         </span>
                       )}
                     </div>
 
-                    <h2 className="font-heading font-bold text-xl text-[#15181E] mb-0.5">{svc.name}</h2>
-                    <p className="text-xs font-semibold text-[#5A6470] mb-2">{svc.nameEn}</p>
+                    <h2 className="font-heading font-bold text-xl text-[#15181E] mb-0.5">{t(svc.name, svc.nameEn)}</h2>
+                    <p className="text-xs font-semibold text-[#5A6470] mb-2">{t(svc.nameEn, svc.name)}</p>
                     <p className="text-sm text-[#5A6470] line-clamp-2 mb-4">
-                      {svc.descriptionBn || svc.description}
+                      {t(svc.descriptionBn || svc.description, svc.description)}
                     </p>
 
                     <div className="flex flex-wrap gap-1.5 mb-4">
@@ -196,7 +216,7 @@ export const ServicesPage: React.FC = () => {
 
                   <div className="pt-3 border-t border-[#ECE6E0] space-y-3">
                     <div className="flex items-center justify-between text-xs text-[#5A6470]">
-                      <span className="font-bold text-sm text-[#FF5A1F]">
+                      <span className="font-bold text-sm text-[#5B14E8]">
                         শুরু ৳{svc.startingPrice.toLocaleString('bn-BD')} {svc.isDemoPrice ? '(ডেমো)' : ''}
                       </span>
                       <span className="inline-flex items-center gap-1">

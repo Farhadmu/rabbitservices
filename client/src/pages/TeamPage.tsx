@@ -50,14 +50,18 @@ export const TeamPage: React.FC = () => {
         description="Rabbit Service এর দক্ষ টেকনিশিয়ান টিম পরিচিতি ও প্রোফাইল।"
       />
 
-      <section className="bg-[#FFF4EC] border-b border-[#ECE6E0] py-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-sm font-bold text-[#FF5A1F] mb-1">আমাদের টিম</p>
+      <section className="relative overflow-hidden bg-[#F7F4FF] dark:bg-[#0C0F1E] border-b border-[#E5E1F2] py-12 lg:py-16">
+        <div className="hidden lg:block absolute inset-0 pointer-events-none">
+          <img src="/hero-repair.jpg" alt="Rabbit Service Technicians" className="w-full h-full object-cover object-[75%_center]" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#F7F4FF] via-[#F7F4FF]/90 via-48% to-transparent dark:from-[#0C0F1E] dark:via-[#0C0F1E]/90 dark:via-48% dark:to-transparent" />
+        </div>
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <p className="text-sm font-bold text-[#5B14E8] mb-1">আমাদের টিম</p>
           <h1 className="font-heading font-extrabold text-3xl sm:text-4xl text-[#15181E] mb-3">
             যাঁদের হাতে আপনার প্রপার্টির দায়িত্ব
           </h1>
           <div className="inline-flex items-start gap-2.5 p-3.5 rounded-xl bg-white border border-[#ECE6E0] text-xs sm:text-sm text-[#5A6470] max-w-3xl">
-            <Info className="w-4 h-4 text-[#0F4C5C] shrink-0 mt-0.5" />
+            <Info className="w-4 h-4 text-[#0F1448] shrink-0 mt-0.5" />
             <span>
               <strong>ডেমোনস্ট্রেশন নোট:</strong> নিচের প্রোফাইলগুলো ওয়েবসাইট প্রদর্শনের জন্য নমুনা (Sample/Demo) ডেটা।
               কোনো নমুনা প্রোফাইলের এনআইডি বা প্রশিক্ষণ বাস্তবে যাচাইকৃত বলে দাবি করা হয় না।
@@ -109,8 +113,8 @@ export const TeamPage: React.FC = () => {
               return (
                 <div key={tech._id} className="rabbit-card overflow-hidden flex flex-col justify-between">
                   <div>
-                    <div className="bg-[#0F4C5C] p-4 flex items-center gap-3 text-white">
-                      <div className="w-12 h-12 rounded-full bg-[#FF5A1F] text-white font-heading font-bold flex items-center justify-center shrink-0">
+                    <div className="bg-[#0F1448] p-4 flex items-center gap-3 text-white">
+                      <div className="w-12 h-12 rounded-full bg-[#5B14E8] text-white font-heading font-bold flex items-center justify-center shrink-0">
                         {initials}
                       </div>
                       <div className="min-w-0">
@@ -128,9 +132,9 @@ export const TeamPage: React.FC = () => {
                         <span
                           className={`text-[11px] font-bold px-2 py-0.5 rounded-full ${
                             tech.availabilityStatus === 'Active'
-                              ? 'bg-[#DFF1F5] text-[#0F4C5C]'
+                              ? 'bg-[#DFF1F5] text-[#0F1448]'
                               : tech.availabilityStatus === 'Busy'
-                              ? 'bg-[#FFE7DC] text-[#FF5A1F]'
+                              ? 'bg-[#FFE7DC] text-[#5B14E8]'
                               : 'bg-gray-100 text-gray-600'
                           }`}
                         >
@@ -142,7 +146,7 @@ export const TeamPage: React.FC = () => {
                         {tech.skills.slice(0, 4).map((sk) => (
                           <span
                             key={sk}
-                            className="px-2.5 py-0.5 rounded-full bg-[#FFE7DC] text-[#FF5A1F] text-xs font-medium"
+                            className="px-2.5 py-0.5 rounded-full bg-[#FFE7DC] text-[#5B14E8] text-xs font-medium"
                           >
                             {sk}
                           </span>

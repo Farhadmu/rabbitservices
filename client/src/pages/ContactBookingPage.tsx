@@ -174,7 +174,7 @@ export const ContactBookingPage: React.FC = () => {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mb-8">
-          <p className="text-sm font-bold text-[#FF5A1F] mb-1">যোগাযোগ ও অনলাইন বুকিং</p>
+          <p className="text-sm font-bold text-[#5B14E8] mb-1">যোগাযোগ ও অনলাইন বুকিং</p>
           <h1 className="font-heading font-extrabold text-3xl sm:text-4xl text-[#15181E]">
             তিন ধাপে আপনার সার্ভিস বুক করুন
           </h1>
@@ -191,7 +191,7 @@ export const ContactBookingPage: React.FC = () => {
                 <div>
                   <p className="text-sm font-bold text-[#11603A]">বুকিং নিশ্চিত হয়েছে!</p>
                   <h2 className="font-heading font-extrabold text-2xl sm:text-3xl text-[#15181E] mt-1">
-                    বুকিং আইডি: <span className="text-[#FF5A1F]">{createdBooking.bookingId}</span>
+                    বুকিং আইডি: <span className="text-[#5B14E8]">{createdBooking.bookingId}</span>
                   </h2>
                   <p className="text-sm text-[#5A6470] mt-2 max-w-lg mx-auto">
                     আমাদের কোঅর্ডিনেটর টিম শীঘ্রই আপনার দেওয়া নম্বরে ({createdBooking.phone}) কল করে সময় ও
@@ -212,7 +212,7 @@ export const ContactBookingPage: React.FC = () => {
                   <p>
                     <strong>পছন্দের সময়:</strong> {createdBooking.preferredTime}
                   </p>
-                  <p className="text-[#0F4C5C] font-semibold pt-1">
+                  <p className="text-[#0F1448] font-semibold pt-1">
                     কাজ শেষ হওয়ার পর {createdBooking.warrantyDays} দিনের ফ্রি সার্ভিস গ্যারান্টি সক্রিয় হবে।
                   </p>
                 </div>
@@ -243,7 +243,7 @@ export const ContactBookingPage: React.FC = () => {
                     <div key={s.num} className="flex items-center gap-2.5">
                       <span
                         className={`w-8 h-8 rounded-full text-xs font-bold flex items-center justify-center shrink-0 ${
-                          step >= s.num ? 'bg-[#FF5A1F] text-white' : 'bg-[#FFF4EC] text-[#5A6470]'
+                          step >= s.num ? 'bg-[#5B14E8] text-white' : 'bg-[#FFF4EC] text-[#5A6470]'
                         }`}
                       >
                         {s.num}
@@ -275,8 +275,8 @@ export const ContactBookingPage: React.FC = () => {
                             }}
                             className={`p-3.5 rounded-xl border text-left text-sm font-bold cursor-pointer transition-colors ${
                               propertyType === pt
-                                ? 'bg-[#0F4C5C] text-white border-[#0F4C5C]'
-                                : 'bg-white text-[#15181E] border-[#ECE6E0] hover:border-[#0F4C5C]'
+                                ? 'bg-[#0F1448] text-white border-[#0F1448]'
+                                : 'bg-white text-[#15181E] border-[#ECE6E0] hover:border-[#0F1448]'
                             }`}
                           >
                             {pt}
@@ -298,11 +298,11 @@ export const ContactBookingPage: React.FC = () => {
                             }}
                             className={`p-3.5 rounded-xl border text-left cursor-pointer transition-colors ${
                               selectedCategoryId === cat._id
-                                ? 'bg-[#FFE7DC] border-[#FF5A1F] text-[#15181E]'
-                                : 'bg-white border-[#ECE6E0] hover:border-[#FF5A1F]/50'
+                                ? 'bg-[#FFE7DC] border-[#5B14E8] text-[#15181E]'
+                                : 'bg-white border-[#ECE6E0] hover:border-[#5B14E8]/50'
                             }`}
                           >
-                            <p className="text-[11px] font-bold text-[#FF5A1F]">CAT {cat.categoryNumber}</p>
+                            <p className="text-[11px] font-bold text-[#5B14E8]">CAT {cat.categoryNumber}</p>
                             <p className="font-heading font-bold text-sm">{cat.name}</p>
                           </button>
                         ))}
@@ -323,20 +323,20 @@ export const ContactBookingPage: React.FC = () => {
                               onClick={() => setSelectedServiceId(svc._id)}
                               className={`p-3.5 rounded-xl border text-left flex items-start gap-3 cursor-pointer transition-all ${
                                 active
-                                  ? 'border-[#FF5A1F] bg-[#FFF4EC] shadow-sm'
-                                  : 'border-[#ECE6E0] bg-white hover:border-[#FF5A1F]/40'
+                                  ? 'border-[#5B14E8] bg-[#FFF4EC] shadow-sm'
+                                  : 'border-[#ECE6E0] bg-white hover:border-[#5B14E8]/40'
                               }`}
                             >
                               <span
                                 className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${
-                                  active ? 'bg-[#FF5A1F] text-white' : 'bg-[#FFE7DC] text-[#FF5A1F]'
+                                  active ? 'bg-[#5B14E8] text-white' : 'bg-[#FFE7DC] text-[#5B14E8]'
                                 }`}
                               >
                                 <ServiceIcon name={svc.icon} className="w-4 h-4" />
                               </span>
                               <div className="min-w-0">
                                 <p className="font-semibold text-sm text-[#15181E] leading-snug">{svc.name}</p>
-                                <p className="text-xs text-[#FF5A1F] font-bold mt-0.5">
+                                <p className="text-xs text-[#5B14E8] font-bold mt-0.5">
                                   শুরু ৳{svc.startingPrice.toLocaleString('bn-BD')} (ডেমো)
                                 </p>
                               </div>
@@ -384,7 +384,7 @@ export const ContactBookingPage: React.FC = () => {
                               onClick={() => setPreferredTime(t)}
                               className={`h-11 rounded-xl border text-xs font-bold cursor-pointer ${
                                 preferredTime === t
-                                  ? 'bg-[#FF5A1F] text-white border-[#FF5A1F]'
+                                  ? 'bg-[#5B14E8] text-white border-[#5B14E8]'
                                   : 'bg-white text-[#15181E] border-[#ECE6E0]'
                               }`}
                             >
@@ -423,8 +423,8 @@ export const ContactBookingPage: React.FC = () => {
                       <label className="block text-sm font-bold mb-1">
                         সমস্যার ছবি আপলোড (ঐচ্ছিক, সর্বোচ্চ ৪টি, JPG/PNG/WEBP)
                       </label>
-                      <label className="flex items-center justify-center gap-2 p-4 rounded-xl border-2 border-dashed border-[#ECE6E0] hover:border-[#FF5A1F] cursor-pointer text-sm text-[#5A6470]">
-                        <Upload className="w-4 h-4 text-[#FF5A1F]" />
+                      <label className="flex items-center justify-center gap-2 p-4 rounded-xl border-2 border-dashed border-[#ECE6E0] hover:border-[#5B14E8] cursor-pointer text-sm text-[#5A6470]">
+                        <Upload className="w-4 h-4 text-[#5B14E8]" />
                         <span>
                           {images.length > 0
                             ? `${images.length}টি ছবি নির্বাচিত হয়েছে`
@@ -499,7 +499,7 @@ export const ContactBookingPage: React.FC = () => {
                       <p><strong>পছন্দের সময়:</strong> {preferredTime}</p>
                       <p>
                         <strong>শুরুর সম্ভাব্য দাম (ডেমো):</strong>{' '}
-                        <span className="text-[#FF5A1F] font-bold">
+                        <span className="text-[#5B14E8] font-bold">
                           ৳{(selectedService?.startingPrice || 0).toLocaleString('bn-BD')} থেকে
                         </span>
                       </p>
@@ -526,8 +526,8 @@ export const ContactBookingPage: React.FC = () => {
             <div className="bg-white rounded-3xl border border-[#ECE6E0] p-6 space-y-4">
               <h2 className="font-heading font-bold text-xl text-[#15181E]">সরাসরি যোগাযোগ করুন</h2>
               <div className="space-y-3 text-sm text-[#5A6470]">
-                <a href={`tel:${cleanPhone}`} className="flex items-center gap-3 text-[#15181E] hover:text-[#FF5A1F]">
-                  <span className="w-10 h-10 rounded-xl bg-[#FFE7DC] text-[#FF5A1F] flex items-center justify-center shrink-0">
+                <a href={`tel:${cleanPhone}`} className="flex items-center gap-3 text-[#15181E] hover:text-[#5B14E8]">
+                  <span className="w-10 h-10 rounded-xl bg-[#FFE7DC] text-[#5B14E8] flex items-center justify-center shrink-0">
                     <Phone className="w-4 h-4" />
                   </span>
                   <div>
@@ -538,9 +538,9 @@ export const ContactBookingPage: React.FC = () => {
 
                 <a
                   href={`mailto:${settings.email}`}
-                  className="flex items-center gap-3 text-[#15181E] hover:text-[#FF5A1F]"
+                  className="flex items-center gap-3 text-[#15181E] hover:text-[#5B14E8]"
                 >
-                  <span className="w-10 h-10 rounded-xl bg-[#DFF1F5] text-[#0F4C5C] flex items-center justify-center shrink-0">
+                  <span className="w-10 h-10 rounded-xl bg-[#DFF1F5] text-[#0F1448] flex items-center justify-center shrink-0">
                     <Mail className="w-4 h-4" />
                   </span>
                   <div>
@@ -550,7 +550,7 @@ export const ContactBookingPage: React.FC = () => {
                 </a>
 
                 <div className="flex items-center gap-3">
-                  <span className="w-10 h-10 rounded-xl bg-[#FFF4EC] text-[#FF5A1F] flex items-center justify-center shrink-0">
+                  <span className="w-10 h-10 rounded-xl bg-[#FFF4EC] text-[#5B14E8] flex items-center justify-center shrink-0">
                     <MapPin className="w-4 h-4" />
                   </span>
                   <div>
@@ -560,7 +560,7 @@ export const ContactBookingPage: React.FC = () => {
                 </div>
 
                 <div className="flex items-center gap-3">
-                  <span className="w-10 h-10 rounded-xl bg-[#FFF4EC] text-[#0F4C5C] flex items-center justify-center shrink-0">
+                  <span className="w-10 h-10 rounded-xl bg-[#FFF4EC] text-[#0F1448] flex items-center justify-center shrink-0">
                     <Clock className="w-4 h-4" />
                   </span>
                   <div>
@@ -571,8 +571,8 @@ export const ContactBookingPage: React.FC = () => {
               </div>
             </div>
 
-            <div className="bg-[#0F4C5C] text-white rounded-3xl p-6 space-y-2">
-              <div className="flex items-center gap-2 text-[#FF5A1F] font-bold text-sm">
+            <div className="bg-[#0F1448] text-white rounded-3xl p-6 space-y-2">
+              <div className="flex items-center gap-2 text-[#5B14E8] font-bold text-sm">
                 <ShieldCheck className="w-5 h-5" />
                 <span>৫ দিনের ফ্রি সার্ভিস গ্যারান্টি</span>
               </div>

@@ -59,7 +59,7 @@ export const AdminReviewsPage: React.FC = () => {
                     {Array.from({ length: 5 }).map((_, i) => (
                       <Star
                         key={i}
-                        className={`w-4 h-4 ${i < rev.rating ? 'fill-[#FF5A1F] text-[#FF5A1F]' : 'text-gray-200'}`}
+                        className={`w-4 h-4 ${i < rev.rating ? 'fill-[#5B14E8] text-[#5B14E8]' : 'text-gray-200'}`}
                       />
                     ))}
                   </div>
@@ -69,7 +69,7 @@ export const AdminReviewsPage: React.FC = () => {
                         ? 'bg-[#E3F6EA] text-[#11603A]'
                         : rev.approvalStatus === 'Rejected'
                         ? 'bg-red-100 text-red-700'
-                        : 'bg-[#FFF4EC] text-[#FF5A1F]'
+                        : 'bg-[#FFF4EC] text-[#5B14E8]'
                     }`}
                   >
                     {rev.approvalStatus}

@@ -44,14 +44,14 @@ export const AdminDashboardPage: React.FC = () => {
       value: data.kpis.newBookings,
       icon: ClipboardList,
       bg: 'bg-[#FFE7DC]',
-      fg: 'text-[#FF5A1F]',
+      fg: 'text-[#5B14E8]',
     },
     {
       label: 'চলমান কাজ (Ongoing Bookings)',
       value: data.kpis.ongoingBookings,
       icon: Wrench,
       bg: 'bg-[#DFF1F5]',
-      fg: 'text-[#0F4C5C]',
+      fg: 'text-[#0F1448]',
     },
     {
       label: 'সম্পন্ন কাজ (Completed)',
@@ -80,12 +80,12 @@ export const AdminDashboardPage: React.FC = () => {
         </div>
         <div className="flex items-center gap-2 text-xs">
           {data.kpis.pendingApplications > 0 && (
-            <Link to="/admin/applications" className="px-3 py-1.5 rounded-full bg-[#FFE7DC] text-[#FF5A1F] font-bold">
+            <Link to="/admin/applications" className="px-3 py-1.5 rounded-full bg-[#FFE7DC] text-[#5B14E8] font-bold">
               {data.kpis.pendingApplications}টি কর্মী আবেদন পেন্ডিং
             </Link>
           )}
           {data.kpis.pendingReviews > 0 && (
-            <Link to="/admin/reviews" className="px-3 py-1.5 rounded-full bg-[#DFF1F5] text-[#0F4C5C] font-bold">
+            <Link to="/admin/reviews" className="px-3 py-1.5 rounded-full bg-[#DFF1F5] text-[#0F1448] font-bold">
               {data.kpis.pendingReviews}টি রিভিউ পেন্ডিং
             </Link>
           )}
@@ -121,7 +121,7 @@ export const AdminDashboardPage: React.FC = () => {
                 <XAxis dataKey="label" tick={{ fontSize: 12 }} />
                 <YAxis allowDecimals={false} tick={{ fontSize: 12 }} />
                 <Tooltip />
-                <Area type="monotone" dataKey="bookings" stroke="#FF5A1F" fill="#FFE7DC" strokeWidth={2.5} />
+                <Area type="monotone" dataKey="bookings" stroke="#5B14E8" fill="#FFE7DC" strokeWidth={2.5} />
               </AreaChart>
             </ResponsiveContainer>
           </div>
@@ -139,7 +139,7 @@ export const AdminDashboardPage: React.FC = () => {
                   <XAxis dataKey="nameEn" tick={{ fontSize: 11 }} />
                   <YAxis allowDecimals={false} tick={{ fontSize: 12 }} />
                   <Tooltip />
-                  <Bar dataKey="count" fill="#0F4C5C" radius={[8, 8, 0, 0]} />
+                  <Bar dataKey="count" fill="#0F1448" radius={[8, 8, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -158,7 +158,7 @@ export const AdminDashboardPage: React.FC = () => {
               {data.serviceDemand.map((s) => (
                 <li key={s._id || s.name} className="flex items-center justify-between text-sm pb-2 border-b border-[#ECE6E0] last:border-0">
                   <span className="truncate pr-2 font-medium">{s.name}</span>
-                  <span className="px-2.5 py-0.5 rounded-full bg-[#FFE7DC] text-[#FF5A1F] text-xs font-bold shrink-0">
+                  <span className="px-2.5 py-0.5 rounded-full bg-[#FFE7DC] text-[#5B14E8] text-xs font-bold shrink-0">
                     {s.count}
                   </span>
                 </li>
@@ -170,7 +170,7 @@ export const AdminDashboardPage: React.FC = () => {
         <div className="lg:col-span-8 bg-white rounded-2xl border border-[#ECE6E0] p-5">
           <div className="flex items-center justify-between mb-4">
             <h3 className="font-heading font-bold text-lg text-[#15181E]">সাম্প্রতিক বুকিং</h3>
-            <Link to="/admin/bookings" className="text-xs font-bold text-[#FF5A1F] inline-flex items-center gap-1">
+            <Link to="/admin/bookings" className="text-xs font-bold text-[#5B14E8] inline-flex items-center gap-1">
               সব দেখুন <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
@@ -193,7 +193,7 @@ export const AdminDashboardPage: React.FC = () => {
                     <td className="py-2.5 px-3 truncate max-w-[160px]">{b.service?.name}</td>
                     <td className="py-2.5 px-3">{b.area}</td>
                     <td className="py-2.5 px-3">
-                      <span className="px-2 py-0.5 rounded-full bg-[#DFF1F5] text-[#0F4C5C] text-[11px] font-bold">
+                      <span className="px-2 py-0.5 rounded-full bg-[#DFF1F5] text-[#0F1448] text-[11px] font-bold">
                         {b.status}
                       </span>
                     </td>

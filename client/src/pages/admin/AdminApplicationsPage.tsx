@@ -69,7 +69,7 @@ export const AdminApplicationsPage: React.FC = () => {
                   </p>
                   <div className="flex flex-wrap gap-1.5 mt-2">
                     {app.skills.map((sk) => (
-                      <span key={sk} className="px-2.5 py-0.5 rounded-full bg-[#FFE7DC] text-[#FF5A1F] text-xs font-semibold">
+                      <span key={sk} className="px-2.5 py-0.5 rounded-full bg-[#FFE7DC] text-[#5B14E8] text-xs font-semibold">
                         {sk}
                       </span>
                     ))}
@@ -81,7 +81,7 @@ export const AdminApplicationsPage: React.FC = () => {
                       ? 'bg-[#E3F6EA] text-[#11603A]'
                       : app.status === 'Rejected'
                       ? 'bg-red-100 text-red-700'
-                      : 'bg-[#FFF4EC] text-[#FF5A1F]'
+                      : 'bg-[#FFF4EC] text-[#5B14E8]'
                   }`}
                 >
                   {app.status}

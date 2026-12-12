@@ -57,9 +57,13 @@ export const AboutPage: React.FC = () => {
       />
 
       {/* Hero */}
-      <section className="bg-[#FFF4EC] border-b border-[#ECE6E0] py-14">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-sm font-bold text-[#FF5A1F] mb-1">ABOUT US · RABBIT SERVICE</p>
+      <section className="relative overflow-hidden bg-[#F7F4FF] dark:bg-[#0C0F1E] border-b border-[#E5E1F2] py-14 lg:py-16">
+        <div className="hidden lg:block absolute inset-0 pointer-events-none">
+          <img src="/hero-maintenance.jpg" alt="About Rabbit Service" className="w-full h-full object-cover object-[75%_center]" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#F7F4FF] via-[#F7F4FF]/92 via-50% to-transparent dark:from-[#0C0F1E] dark:via-[#0C0F1E]/92 dark:via-50% dark:to-transparent" />
+        </div>
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <p className="text-sm font-bold text-[#5B14E8] mb-1">ABOUT US · RABBIT SERVICE</p>
           <h1 className="font-heading font-extrabold text-3xl sm:text-5xl text-[#15181E] mb-4">
             Home Maintenance &amp; Property Solutions
           </h1>
@@ -77,7 +81,7 @@ export const AboutPage: React.FC = () => {
               Our focus is to deliver reliable solutions through skilled professionals, quality workmanship
               and a commitment to customer satisfaction.
             </p>
-            <p className="font-heading font-bold text-xl text-[#0F4C5C] pt-1">
+            <p className="font-heading font-bold text-xl text-[#0F1448] pt-1">
               One Call. Complete Property Solutions.
             </p>
           </div>
@@ -88,10 +92,10 @@ export const AboutPage: React.FC = () => {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div className="rabbit-card p-7">
-            <span className="w-12 h-12 rounded-xl bg-[#FFE7DC] text-[#FF5A1F] flex items-center justify-center mb-4">
+            <span className="w-12 h-12 rounded-xl bg-[#FFE7DC] text-[#5B14E8] flex items-center justify-center mb-4">
               <Target className="w-6 h-6" />
             </span>
-            <p className="text-xs font-bold text-[#FF5A1F] uppercase">OUR MISSION · Our Purpose</p>
+            <p className="text-xs font-bold text-[#5B14E8] uppercase">OUR MISSION · Our Purpose</p>
             <h2 className="font-heading font-bold text-2xl text-[#15181E] mt-1 mb-3">আমাদের লক্ষ্য</h2>
             <p className="text-sm text-[#5A6470] leading-relaxed mb-3">
               To provide reliable and accessible solutions for every property-related need, from new
@@ -104,10 +108,10 @@ export const AboutPage: React.FC = () => {
           </div>
 
           <div className="rabbit-card p-7">
-            <span className="w-12 h-12 rounded-xl bg-[#DFF1F5] text-[#0F4C5C] flex items-center justify-center mb-4">
+            <span className="w-12 h-12 rounded-xl bg-[#DFF1F5] text-[#0F1448] flex items-center justify-center mb-4">
               <Eye className="w-6 h-6" />
             </span>
-            <p className="text-xs font-bold text-[#0F4C5C] uppercase">OUR VISION · Our Future</p>
+            <p className="text-xs font-bold text-[#0F1448] uppercase">OUR VISION · Our Future</p>
             <h2 className="font-heading font-bold text-2xl text-[#15181E] mt-1 mb-3">আমাদের দৃষ্টিভঙ্গি</h2>
             <p className="text-sm text-[#5A6470] leading-relaxed mb-3">
               To become a trusted Home &amp; Property Solutions brand in Bangladesh, expanding our services
@@ -119,27 +123,27 @@ export const AboutPage: React.FC = () => {
             </p>
           </div>
 
-          <div className="rabbit-card p-7 border-[#FF5A1F]/40 bg-[#FFF4EC]/50">
-            <span className="w-12 h-12 rounded-xl bg-[#FF5A1F] text-white flex items-center justify-center mb-4">
+          <div className="rabbit-card p-7 border-[#5B14E8]/40 bg-[#FFF4EC]/50">
+            <span className="w-12 h-12 rounded-xl bg-[#5B14E8] text-white flex items-center justify-center mb-4">
               <HeartHandshake className="w-6 h-6" />
             </span>
-            <p className="text-xs font-bold text-[#FF5A1F] uppercase">OUR COMMITMENT · Our Promise</p>
+            <p className="text-xs font-bold text-[#5B14E8] uppercase">OUR COMMITMENT · Our Promise</p>
             <h2 className="font-heading font-bold text-2xl text-[#15181E] mt-1 mb-3">আমাদের অঙ্গীকার</h2>
             <p className="text-sm text-[#5A6470] leading-relaxed mb-3">
               We are committed to quality workmanship, transparent communication, timely service and customer
               satisfaction. We treat every project with equal care and responsibility, building lasting
               relationships through reliable service.
             </p>
-            <p className="font-heading font-bold text-lg text-[#0F4C5C]">Your Home, Our Responsibility.</p>
+            <p className="font-heading font-bold text-lg text-[#0F1448]">Your Home, Our Responsibility.</p>
           </div>
         </div>
       </section>
 
       {/* 5-Day Guarantee & Team Intro */}
-      <section className="bg-[#0F4C5C] text-white py-12">
+      <section className="bg-[#0F1448] text-white py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
           <div>
-            <div className="inline-flex items-center gap-2 text-[#FF5A1F] font-bold text-sm mb-2">
+            <div className="inline-flex items-center gap-2 text-[#5B14E8] font-bold text-sm mb-2">
               <ShieldCheck className="w-5 h-5" />
               <span>5-DAY FREE SERVICE GUARANTEE</span>
             </div>
@@ -170,7 +174,7 @@ export const AboutPage: React.FC = () => {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14" id="join-team">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-5 space-y-4">
-            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFE7DC] text-[#FF5A1F] text-xs font-bold">
+            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFE7DC] text-[#5B14E8] text-xs font-bold">
               <UserPlus className="w-4 h-4" />
               <span>টেকনিশিয়ান নিয়োগ প্রক্রিয়া</span>
             </span>

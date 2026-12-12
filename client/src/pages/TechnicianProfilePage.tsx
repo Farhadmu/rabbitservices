@@ -66,15 +66,15 @@ export const TechnicianProfilePage: React.FC = () => {
       />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-        <Link to="/team" className="text-sm font-semibold text-[#0F4C5C] hover:text-[#FF5A1F]">
+        <Link to="/team" className="text-sm font-semibold text-[#0F1448] hover:text-[#5B14E8]">
           ← সকল টেকনিশিয়ান
         </Link>
 
         <div className="bg-white rounded-3xl border border-[#ECE6E0] overflow-hidden shadow-sm">
           {/* Header Banner */}
-          <div className="bg-[#0F4C5C] p-6 sm:p-8 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+          <div className="bg-[#0F1448] p-6 sm:p-8 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-6">
             <div className="flex items-center gap-4">
-              <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-[#FF5A1F] text-white font-heading font-extrabold text-2xl flex items-center justify-center shrink-0">
+              <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-[#5B14E8] text-white font-heading font-extrabold text-2xl flex items-center justify-center shrink-0">
                 {initials}
               </div>
               <div>
@@ -104,7 +104,7 @@ export const TechnicianProfilePage: React.FC = () => {
           <div className="p-6 sm:p-8 space-y-6">
             {/* Truthful Verification Notice */}
             <div className="p-4 rounded-2xl bg-[#FFF4EC] border border-[#ECE6E0] flex items-start gap-3">
-              <ShieldAlert className="w-5 h-5 text-[#FF5A1F] shrink-0 mt-0.5" />
+              <ShieldAlert className="w-5 h-5 text-[#5B14E8] shrink-0 mt-0.5" />
               <div className="text-xs sm:text-sm text-[#15181E]">
                 <p className="font-bold">যাচাইকরণ তথ্য ({tech.verificationStatus})</p>
                 <p className="text-[#5A6470] mt-0.5">
@@ -117,12 +117,12 @@ export const TechnicianProfilePage: React.FC = () => {
             {/* Key Info Grid */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div className="p-4 rounded-2xl border border-[#ECE6E0]">
-                <Briefcase className="w-5 h-5 text-[#FF5A1F] mb-1.5" />
+                <Briefcase className="w-5 h-5 text-[#5B14E8] mb-1.5" />
                 <p className="text-xs text-[#5A6470]">অভিজ্ঞতা</p>
                 <p className="font-heading font-bold text-lg text-[#15181E]">{tech.experience}</p>
               </div>
               <div className="p-4 rounded-2xl border border-[#ECE6E0]">
-                <Calendar className="w-5 h-5 text-[#0F4C5C] mb-1.5" />
+                <Calendar className="w-5 h-5 text-[#0F1448] mb-1.5" />
                 <p className="text-xs text-[#5A6470]">যোগদানের তারিখ</p>
                 <p className="font-heading font-bold text-lg text-[#15181E]">
                   {new Date(tech.joiningDate).toLocaleDateString('bn-BD', {
@@ -133,7 +133,7 @@ export const TechnicianProfilePage: React.FC = () => {
                 </p>
               </div>
               <div className="p-4 rounded-2xl border border-[#ECE6E0]">
-                <MapPin className="w-5 h-5 text-[#FF5A1F] mb-1.5" />
+                <MapPin className="w-5 h-5 text-[#5B14E8] mb-1.5" />
                 <p className="text-xs text-[#5A6470]">সম্পন্ন কাজ (ডেমো)</p>
                 <p className="font-heading font-bold text-lg text-[#15181E]">
                   {tech.completedJobs.toLocaleString('bn-BD')}টি
@@ -149,7 +149,7 @@ export const TechnicianProfilePage: React.FC = () => {
                   {tech.skills.map((sk) => (
                     <span
                       key={sk}
-                      className="px-3 py-1 rounded-full bg-[#FFE7DC] text-[#FF5A1F] text-xs font-semibold"
+                      className="px-3 py-1 rounded-full bg-[#FFE7DC] text-[#5B14E8] text-xs font-semibold"
                     >
                       {sk}
                     </span>
@@ -163,7 +163,7 @@ export const TechnicianProfilePage: React.FC = () => {
                   {tech.serviceAreas.map((area) => (
                     <span
                       key={area}
-                      className="px-3 py-1 rounded-full bg-[#DFF1F5] text-[#0F4C5C] text-xs font-semibold"
+                      className="px-3 py-1 rounded-full bg-[#DFF1F5] text-[#0F1448] text-xs font-semibold"
                     >
                       {area}
                     </span>

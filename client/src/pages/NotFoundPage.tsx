@@ -7,7 +7,7 @@ export const NotFoundPage: React.FC = () => (
   <div className="min-h-[65vh] flex items-center justify-center px-4 py-16 bg-[#FFF4EC]/40">
     <PageMeta title="পৃষ্ঠা পাওয়া যায়নি (404) | Rabbit Service" description="পৃষ্ঠাটি পাওয়া যায়নি।" />
     <div className="text-center max-w-md space-y-4">
-      <p className="font-heading font-extrabold text-7xl text-[#FF5A1F]">404</p>
+      <p className="font-heading font-extrabold text-7xl text-[#5B14E8]">404</p>
       <h1 className="font-heading font-bold text-2xl sm:text-3xl text-[#15181E]">
         দুঃখিত, পৃষ্ঠাটি পাওয়া যায়নি
       </h1>

@@ -64,9 +64,13 @@ export const SolutionsPage: React.FC = () => {
         description="আবাসিক, কমার্শিয়াল ও নতুন নির্মাণাধীন প্রপার্টির জন্য Rabbit Service এর পূর্ণাঙ্গ প্রপার্টি সলিউশন।"
       />
 
-      <section className="bg-[#0F4C5C] text-white py-14">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-sm font-bold text-[#FF5A1F] mb-2">OUR SOLUTIONS</p>
+      <section className="relative overflow-hidden bg-[#0F1448] text-white py-14 lg:py-20">
+        <div className="hidden lg:block absolute inset-0 pointer-events-none">
+          <img src="/hero-construction.jpg" alt="Rabbit Service Property Solutions" className="w-full h-full object-cover object-right opacity-45" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0F1448] via-[#0F1448]/85 to-transparent" />
+        </div>
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <p className="text-sm font-bold text-[#5B14E8] mb-2">OUR SOLUTIONS</p>
           <h1 className="font-heading font-extrabold text-3xl sm:text-5xl text-white mb-4">
             Complete Home &amp; Property Solutions
           </h1>
@@ -80,7 +84,7 @@ export const SolutionsPage: React.FC = () => {
       {/* Target Customers */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
         <div className="mb-8">
-          <p className="text-sm font-bold text-[#FF5A1F] mb-1">কাদের জন্য আমাদের সেবা</p>
+          <p className="text-sm font-bold text-[#5B14E8] mb-1">কাদের জন্য আমাদের সেবা</p>
           <h2 className="font-heading font-bold text-3xl text-[#15181E]">আমাদের টার্গেট প্রপার্টি ও গ্রাহক</h2>
         </div>
 
@@ -90,16 +94,16 @@ export const SolutionsPage: React.FC = () => {
             return (
               <div key={sec.title} className="rabbit-card p-6 flex flex-col justify-between">
                 <div>
-                  <span className="w-12 h-12 rounded-xl bg-[#FFE7DC] text-[#FF5A1F] flex items-center justify-center mb-4">
+                  <span className="w-12 h-12 rounded-xl bg-[#FFE7DC] text-[#5B14E8] flex items-center justify-center mb-4">
                     <Icon className="w-6 h-6" />
                   </span>
-                  <p className="text-xs font-bold text-[#0F4C5C] uppercase mb-0.5">{sec.title}</p>
+                  <p className="text-xs font-bold text-[#0F1448] uppercase mb-0.5">{sec.title}</p>
                   <h3 className="font-heading font-bold text-xl text-[#15181E] mb-2">{sec.titleBn}</h3>
                   <p className="text-sm text-[#5A6470] mb-4">{sec.desc}</p>
                 </div>
                 <Link
                   to={`/services?propertyType=${encodeURIComponent(sec.propertyType)}`}
-                  className="text-sm font-bold text-[#FF5A1F] inline-flex items-center gap-1.5 hover:underline"
+                  className="text-sm font-bold text-[#5B14E8] inline-flex items-center gap-1.5 hover:underline"
                 >
                   <span>সংশ্লিষ্ট সার্ভিস দেখুন</span>
                   <ArrowRight className="w-4 h-4" />
@@ -114,7 +118,7 @@ export const SolutionsPage: React.FC = () => {
       <section className="bg-[#FFF4EC] py-14 border-y border-[#ECE6E0]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-8">
-            <p className="text-sm font-bold text-[#FF5A1F] mb-1">BUSINESS SCOPE</p>
+            <p className="text-sm font-bold text-[#5B14E8] mb-1">BUSINESS SCOPE</p>
             <h2 className="font-heading font-bold text-3xl text-[#15181E]">এক ছাদের নিচে আমাদের ৯টি সেবার পরিধি</h2>
           </div>
 
@@ -136,7 +140,7 @@ export const SolutionsPage: React.FC = () => {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14">
         <div className="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
-            <p className="text-sm font-bold text-[#FF5A1F] mb-1">তিনটি কোর পিলার</p>
+            <p className="text-sm font-bold text-[#5B14E8] mb-1">তিনটি কোর পিলার</p>
             <h2 className="font-heading font-bold text-3xl text-[#15181E]">ক্যাটাগরি অনুযায়ী বিস্তারিত</h2>
           </div>
           <Link to="/contact" className="btn-primary text-sm">
@@ -149,11 +153,11 @@ export const SolutionsPage: React.FC = () => {
             <div key={cat._id} className="rabbit-card p-6 sm:p-8">
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-[#ECE6E0]">
                 <div className="flex items-center gap-4">
-                  <span className="w-12 h-12 rounded-xl bg-[#FFE7DC] text-[#FF5A1F] flex items-center justify-center shrink-0">
+                  <span className="w-12 h-12 rounded-xl bg-[#FFE7DC] text-[#5B14E8] flex items-center justify-center shrink-0">
                     <ServiceIcon name={cat.icon} className="w-6 h-6" />
                   </span>
                   <div>
-                    <span className="text-xs font-bold text-[#0F4C5C]">CATEGORY {cat.categoryNumber}</span>
+                    <span className="text-xs font-bold text-[#0F1448]">CATEGORY {cat.categoryNumber}</span>
                     <h3 className="font-heading font-bold text-2xl text-[#15181E]">
                       {cat.nameEn} — {cat.name}
                     </h3>
@@ -170,10 +174,10 @@ export const SolutionsPage: React.FC = () => {
                   <Link
                     key={svc._id}
                     to={`/services/${svc.slug}`}
-                    className="p-3 rounded-xl border border-[#ECE6E0] hover:border-[#FF5A1F] hover:bg-[#FFF4EC]/60 transition-colors flex items-center justify-between gap-2 text-sm font-medium"
+                    className="p-3 rounded-xl border border-[#ECE6E0] hover:border-[#5B14E8] hover:bg-[#FFF4EC]/60 transition-colors flex items-center justify-between gap-2 text-sm font-medium"
                   >
                     <span className="truncate">{svc.name}</span>
-                    <ArrowRight className="w-4 h-4 text-[#FF5A1F] shrink-0" />
+                    <ArrowRight className="w-4 h-4 text-[#5B14E8] shrink-0" />
                   </Link>
                 ))}
               </div>

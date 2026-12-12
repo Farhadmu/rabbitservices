@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { api, getApiErrorMessage } from '../services/api';
 import { useSiteData } from '../context/SettingsContext';
+import { usePreferences } from '../context/PreferencesContext';
 import type { ServiceCategory, ServiceItem, Technician } from '../types';
 import { ServiceIllustration } from '../components/common/Illustrations';
 import { ErrorState, LoadingState, PageMeta, ServiceIcon } from '../components/common/UiStates';
@@ -21,6 +22,7 @@ import { ErrorState, LoadingState, PageMeta, ServiceIcon } from '../components/c
 export const ServiceDetailPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
   const { settings } = useSiteData();
+  const { t } = usePreferences();
 
   const [service, setService] = useState<ServiceItem | null>(null);
   const [technicians, setTechnicians] = useState<Technician[]>([]);
@@ -74,6 +76,15 @@ export const ServiceDetailPage: React.FC = () => {
 
   const category = typeof service.category === 'string' ? null : (service.category as ServiceCategory);
 
+  const heroBgImage =
+    service.slug === 'ac-servicing-repair'
+      ? '/hero-banner.jpg'
+      : category?.slug === 'property-maintenance-support'
+      ? '/hero-maintenance.jpg'
+      : category?.slug === 'new-construction-installation'
+      ? '/hero-construction.jpg'
+      : '/hero-repair.jpg';
+
   return (
     <div className="bg-white pb-24 lg:pb-16">
       <PageMeta
@@ -81,17 +92,26 @@ export const ServiceDetailPage: React.FC = () => {
         description={service.descriptionBn || service.description}
       />
 
-      {/* Breadcrumb + Hero */}
-      <section className="bg-[#FFF4EC] border-b border-[#ECE6E0] py-10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* Breadcrumb + Hero with Service-Matched Background Image */}
+      <section className="relative overflow-hidden bg-[#F7F4FF] dark:bg-[#0C0F1E] border-b border-[#E5E1F2] py-10 lg:py-14">
+        <div className="hidden lg:block absolute inset-0 pointer-events-none">
+          <img
+            src={heroBgImage}
+            alt={service.nameEn}
+            className="w-full h-full object-cover object-[72%_center]"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#F7F4FF] via-[#F7F4FF]/88 via-45% to-[#F7F4FF]/20 dark:from-[#0C0F1E] dark:via-[#0C0F1E]/88 dark:via-45% dark:to-[#0C0F1E]/25" />
+        </div>
+
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <nav aria-label="Breadcrumb" className="text-xs sm:text-sm text-[#5A6470] mb-6 flex flex-wrap items-center gap-2">
-            <Link to="/" className="hover:text-[#FF5A1F]">হোম</Link>
+            <Link to="/" className="hover:text-[#5B14E8]">হোম</Link>
             <span>/</span>
-            <Link to="/services" className="hover:text-[#FF5A1F]">সার্ভিস</Link>
+            <Link to="/services" className="hover:text-[#5B14E8]">সার্ভিস</Link>
             {category && (
               <>
                 <span>/</span>
-                <Link to={`/services?category=${category.slug}`} className="hover:text-[#FF5A1F]">
+                <Link to={`/services?category=${category.slug}`} className="hover:text-[#5B14E8]">
                   {category.nameEn}
                 </Link>
               </>
@@ -104,7 +124,7 @@ export const ServiceDetailPage: React.FC = () => {
             <div className="lg:col-span-7 space-y-4">
               <div className="flex flex-wrap items-center gap-2">
                 {category && (
-                  <span className="px-3 py-1 rounded-full bg-[#DFF1F5] text-[#0F4C5C] text-xs font-bold">
+                  <span className="px-3 py-1 rounded-full bg-[#DFF1F5] text-[#0F1448] text-xs font-bold">
                     {category.nameEn}
                   </span>
                 )}
@@ -119,16 +139,16 @@ export const ServiceDetailPage: React.FC = () => {
               </div>
 
               <h1 className="font-heading font-extrabold text-3xl sm:text-4xl text-[#15181E]">
-                {service.name}
+                {t(service.name, service.nameEn)}
               </h1>
-              <p className="text-sm font-semibold text-[#0F4C5C]">{service.nameEn}</p>
+              <p className="text-sm font-semibold text-[#5B14E8]">{t(service.nameEn, service.name)}</p>
               <p className="text-base text-[#5A6470] leading-relaxed">
-                {service.descriptionBn || service.description}
+                {t(service.descriptionBn || service.description, service.description)}
               </p>
 
               {service.isDraftContent && (
                 <div className="flex items-start gap-2.5 p-3 rounded-xl bg-white border border-[#ECE6E0] text-xs text-[#5A6470]">
-                  <Info className="w-4 h-4 text-[#0F4C5C] shrink-0 mt-0.5" />
+                  <Info className="w-4 h-4 text-[#0F1448] shrink-0 mt-0.5" />
                   <span>
                     খসড়া বিবরণ ও নমুনা মূল্য (অ্যাডমিন প্যানেল থেকে কোম্পানির চূড়ান্ত তথ্য অনুযায়ী পরিবর্তনযোগ্য)।
                   </span>
@@ -136,11 +156,11 @@ export const ServiceDetailPage: React.FC = () => {
               )}
 
               <div className="flex flex-wrap items-center gap-4 pt-2 text-sm">
-                <span className="font-heading font-bold text-xl text-[#FF5A1F]">
+                <span className="font-heading font-bold text-xl text-[#5B14E8]">
                   শুরু ৳{service.startingPrice.toLocaleString('bn-BD')} থেকে {service.isDemoPrice ? '(ডেমো)' : ''}
                 </span>
                 <span className="inline-flex items-center gap-1.5 text-[#5A6470]">
-                  <Clock className="w-4 h-4 text-[#0F4C5C]" />
+                  <Clock className="w-4 h-4 text-[#0F1448]" />
                   সম্ভাব্য সময়: <strong className="text-[#15181E]">{service.estimatedDuration}</strong>
                 </span>
               </div>
@@ -161,7 +181,12 @@ export const ServiceDetailPage: React.FC = () => {
             </div>
 
             <div className="lg:col-span-5">
-              <ServiceIllustration type={service.illustrationType} className="w-full max-w-md mx-auto h-auto" />
+              <div className="lg:hidden rounded-2xl overflow-hidden border border-[#E5E1F2] shadow-sm mb-4">
+                <img src={heroBgImage} alt={service.nameEn} className="w-full h-48 object-cover" />
+              </div>
+              <div className="hidden lg:block">
+                <ServiceIllustration type={service.illustrationType} className="w-full max-w-sm ml-auto h-auto opacity-95 drop-shadow-md" />
+              </div>
             </div>
           </div>
         </div>
@@ -182,7 +207,7 @@ export const ServiceDetailPage: React.FC = () => {
                     <h3 className="font-heading font-bold text-base text-[#15181E]">
                       {task.titleBn || task.title}
                     </h3>
-                    {task.titleBn && <p className="text-xs font-medium text-[#0F4C5C]">{task.title}</p>}
+                    {task.titleBn && <p className="text-xs font-medium text-[#0F1448]">{task.title}</p>}
                     {task.description && <p className="text-sm text-[#5A6470] mt-1">{task.description}</p>}
                   </div>
                 </div>
@@ -199,16 +224,16 @@ export const ServiceDetailPage: React.FC = () => {
                   : ['দক্ষ ও অভিজ্ঞ টেকনিশিয়ান', 'কাজের আগে স্বচ্ছ আলোচনা', '৫ দিনের ফ্রি সার্ভিস গ্যারান্টি']
                 ).map((b) => (
                   <li key={b} className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-[#FF5A1F] shrink-0 mt-1" />
+                    <CheckCircle2 className="w-4 h-4 text-[#5B14E8] shrink-0 mt-1" />
                     <span>{b}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className="p-6 rounded-2xl bg-[#0F4C5C] text-white">
+            <div className="p-6 rounded-2xl bg-[#0F1448] text-white">
               <div className="flex items-center gap-2.5 mb-2">
-                <ShieldCheck className="w-5 h-5 text-[#FF5A1F]" />
+                <ShieldCheck className="w-5 h-5 text-[#5B14E8]" />
                 <h3 className="font-heading font-bold text-lg text-white">৫ দিনের ফ্রি সার্ভিস গ্যারান্টি</h3>
               </div>
               <p className="text-xs text-[#DFF1F5] leading-relaxed">
@@ -259,7 +284,7 @@ export const ServiceDetailPage: React.FC = () => {
                       {item.nameBn && <p className="text-xs text-[#5A6470]">{item.name}</p>}
                     </td>
                     <td className="py-3.5 px-4 text-[#5A6470]">{item.unit || 'প্রতি সার্ভিস'}</td>
-                    <td className="py-3.5 px-4 text-right font-bold text-[#FF5A1F]">
+                    <td className="py-3.5 px-4 text-right font-bold text-[#5B14E8]">
                       {item.priceLabel || `৳${item.priceAmount.toLocaleString('bn-BD')} (ডেমো)`}
                     </td>
                   </tr>
@@ -287,7 +312,7 @@ export const ServiceDetailPage: React.FC = () => {
               { n: '০৪', t: '৫ দিনের গ্যারান্টি', d: 'কাজ বুঝে নেওয়ার পর ৫ দিন লেবার-ফ্রি সাপোর্ট।' },
             ].map((s) => (
               <div key={s.n} className="bg-white p-4 rounded-2xl border border-[#ECE6E0]">
-                <span className="inline-flex w-8 h-8 rounded-full bg-[#FF5A1F] text-white text-xs font-bold items-center justify-center mb-2">
+                <span className="inline-flex w-8 h-8 rounded-full bg-[#5B14E8] text-white text-xs font-bold items-center justify-center mb-2">
                   {s.n}
                 </span>
                 <h3 className="font-heading font-bold text-base mb-1">{s.t}</h3>
@@ -304,7 +329,7 @@ export const ServiceDetailPage: React.FC = () => {
               <h2 className="font-heading font-bold text-2xl text-[#15181E]">
                 সংশ্লিষ্ট টেকনিশিয়ান (নমুনা প্রোফাইল)
               </h2>
-              <Link to="/team" className="text-sm font-bold text-[#FF5A1F] hover:underline">
+              <Link to="/team" className="text-sm font-bold text-[#5B14E8] hover:underline">
                 সকল টেকনিশিয়ান →
               </Link>
             </div>
@@ -312,7 +337,7 @@ export const ServiceDetailPage: React.FC = () => {
               {technicians.map((tech) => (
                 <div key={tech._id} className="rabbit-card p-5 flex items-center justify-between gap-4">
                   <div>
-                    <p className="text-xs font-mono text-[#0F4C5C] font-bold">{tech.technicianId}</p>
+                    <p className="text-xs font-mono text-[#0F1448] font-bold">{tech.technicianId}</p>
                     <h3 className="font-heading font-bold text-lg text-[#15181E]">{tech.name}</h3>
                     <p className="text-xs text-[#5A6470]">
                       {tech.experience} অভিজ্ঞতা · {tech.serviceAreas.slice(0, 2).join(', ')}
@@ -342,7 +367,7 @@ export const ServiceDetailPage: React.FC = () => {
                       className="w-full flex items-center justify-between text-left font-heading font-bold text-base cursor-pointer"
                     >
                       <span>{faq.question}</span>
-                      {open ? <ChevronUp className="w-5 h-5 text-[#FF5A1F]" /> : <ChevronDown className="w-5 h-5" />}
+                      {open ? <ChevronUp className="w-5 h-5 text-[#5B14E8]" /> : <ChevronDown className="w-5 h-5" />}
                     </button>
                     {open && <p className="text-sm text-[#5A6470] mt-2">{faq.answer}</p>}
                   </div>
@@ -359,11 +384,11 @@ export const ServiceDetailPage: React.FC = () => {
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
               {service.relatedServices.map((rel) => (
                 <Link key={rel._id} to={`/services/${rel.slug}`} className="rabbit-card p-5 block">
-                  <div className="w-10 h-10 rounded-xl bg-[#FFE7DC] text-[#FF5A1F] flex items-center justify-center mb-3">
+                  <div className="w-10 h-10 rounded-xl bg-[#FFE7DC] text-[#5B14E8] flex items-center justify-center mb-3">
                     <ServiceIcon name={rel.icon} className="w-5 h-5" />
                   </div>
                   <h3 className="font-heading font-bold text-lg text-[#15181E] mb-1">{rel.name}</h3>
-                  <p className="text-xs font-bold text-[#FF5A1F] inline-flex items-center gap-1">
+                  <p className="text-xs font-bold text-[#5B14E8] inline-flex items-center gap-1">
                     বিস্তারিত দেখুন <ArrowRight className="w-3.5 h-3.5" />
                   </p>
                 </Link>

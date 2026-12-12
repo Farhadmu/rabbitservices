@@ -304,9 +304,9 @@ export const AdminServicesPage: React.FC = () => {
           {categories.map((cat) => (
             <div key={cat._id} className="bg-white rounded-2xl border border-[#ECE6E0] p-5 flex flex-col justify-between">
               <div>
-                <span className="text-xs font-bold text-[#FF5A1F]">CAT {cat.categoryNumber}</span>
+                <span className="text-xs font-bold text-[#5B14E8]">CAT {cat.categoryNumber}</span>
                 <h3 className="font-heading font-bold text-lg">{cat.nameEn}</h3>
-                <p className="text-sm font-semibold text-[#0F4C5C]">{cat.name}</p>
+                <p className="text-sm font-semibold text-[#0F1448]">{cat.name}</p>
                 <p className="text-xs text-[#5A6470] mt-2">{cat.description}</p>
               </div>
               <div className="flex gap-2 pt-4 mt-4 border-t border-[#ECE6E0]">
@@ -346,7 +346,7 @@ export const AdminServicesPage: React.FC = () => {
                       <p className="text-xs text-[#5A6470]">{svc.nameEn}</p>
                     </td>
                     <td className="py-3 px-4 text-xs">{cat?.nameEn}</td>
-                    <td className="py-3 px-4 font-bold text-[#FF5A1F]">৳{svc.startingPrice}</td>
+                    <td className="py-3 px-4 font-bold text-[#5B14E8]">৳{svc.startingPrice}</td>
                     <td className="py-3 px-4">
                       <span
                         className={`px-2 py-0.5 rounded-full text-[11px] font-bold ${
@@ -546,7 +546,7 @@ export const AdminServicesPage: React.FC = () => {
                     onClick={() => togglePropType(pt)}
                     className={`px-3 py-1 rounded-lg text-xs font-bold border ${
                       svcForm.propertyTypes.includes(pt)
-                        ? 'bg-[#0F4C5C] text-white border-[#0F4C5C]'
+                        ? 'bg-[#0F1448] text-white border-[#0F1448]'
                         : 'bg-white border-[#ECE6E0]'
                     }`}
                   >
