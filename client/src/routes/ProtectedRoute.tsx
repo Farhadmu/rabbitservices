@@ -1,0 +1,22 @@
+import React from 'react';
+import { Navigate, Outlet } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
+import { LoadingState } from '../components/common/UiStates';
+
+export const ProtectedRoute: React.FC = () => {
+  const { admin, loading } = useAuth();
+
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <LoadingState label="অ্যাডমিন সেশন যাচাই হচ্ছে..." />
+      </div>
+    );
+  }
+
+  if (!admin) {
+    return <Navigate to="/admin/login" replace />;
+  }
+
+  return <Outlet />;
+};
