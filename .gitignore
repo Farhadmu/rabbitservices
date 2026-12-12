@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+*/node_modules/
+.pnp
+.pnp.js
+
+# Builds
+dist/
+*/dist/
+build/
+*/build/
+
+# Environment variables
+.env
+*/.env
+.env.local
+.env.*.local
+
+# Uploads & logs
+server/uploads/*
+!server/uploads/.gitkeep
+*.log
+npm-debug.log*
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
