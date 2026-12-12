@@ -7,7 +7,8 @@ async function runSeed() {
     await connectDB();
     console.log('Connected to MongoDB.');
 
-    await seedCatalogIfEmpty();
+    const resetCatalog = process.argv.includes('--reset');
+    await seedCatalogIfEmpty({ resetCatalog });
     console.log('Service categories, services, technicians, and website settings verified/seeded.');
 
     const adminEmail = process.env.SEED_ADMIN_EMAIL;

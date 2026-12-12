@@ -9,6 +9,7 @@ dist/
 */dist/
 build/
 */build/
+*.tsbuildinfo
 
 # Environment variables
 .env

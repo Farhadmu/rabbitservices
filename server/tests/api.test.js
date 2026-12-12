@@ -46,14 +46,14 @@ test.after(async () => {
   if (mongod) await mongod.stop();
 });
 
-test('Seed catalog has exactly 3 categories, 24 services, and 8 sample technicians', async () => {
+test('Seed catalog has exactly 3 categories, 21 services, and 8 sample technicians', async () => {
   const catRes = await request(app).get('/api/categories');
   assert.equal(catRes.statusCode, 200);
   assert.equal(catRes.body.data.length, 3);
 
   const svcRes = await request(app).get('/api/services');
   assert.equal(svcRes.statusCode, 200);
-  assert.equal(svcRes.body.data.length, 24);
+  assert.equal(svcRes.body.data.length, 21);
 
   const techRes = await request(app).get('/api/technicians');
   assert.equal(techRes.statusCode, 200);

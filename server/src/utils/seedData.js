@@ -59,68 +59,37 @@ function buildServicesData(categoryMap) {
     },
   ];
 
-  const services = [
-    // ================= CATEGORY 01: HOME REPAIR & CARE =================
+  return [
+    // ================= 01. HOME REPAIR & CARE (9 Services) =================
     {
       category: c1,
       name: 'এয়ার কন্ডিশনিং (AC) সার্ভিসিং ও রিপেয়ার',
       nameEn: 'Air Conditioning (AC) Servicing & Repair',
       slug: 'ac-servicing-repair',
       description:
-        'Complete AC installation, removal, deep cleaning, gas refilling, cooling diagnostics, and electrical component repair for residential and commercial units.',
+        'Complete AC installation, removal, general servicing, gas refilling, cooling diagnostics, and electrical component repair.',
       descriptionBn:
-        'বাসা ও অফিসের স্প্লিট ও উইন্ডো এসির ইনস্টলেশন, রিমুভাল, জেট ওয়াশ সার্ভিসিং, গ্যাস রিফিলিং, লিকেজ মেরামত এবং কুলিং ও ইলেকট্রিক্যাল সমস্যার পূর্ণাঙ্গ সমাধান।',
+        'বাসা ও অফিসের এসির ইনস্টলেশন ও রিমুভাল, জেনারেল সার্ভিসিং ও ক্লিনিং, গ্যাস রিফিলিং, লিকেজ মেরামত এবং কুলিং ও ইলেকট্রিক্যাল সমস্যার সমাধান।',
       tasks: [
-        {
-          title: 'AC Installation & Removal',
-          titleBn: 'এসি ইনস্টলেশন ও রিমুভাল',
-          description: 'নিরাপদ মাউন্টিং, কপার পাইপ সংযোগ, ভ্যাকুয়াম টেস্ট ও নিরাপদ আনইনস্টলেশন।',
-        },
-        {
-          title: 'General Servicing & Cleaning',
-          titleBn: 'জেনারেল সার্ভিসিং ও ক্লিনিং',
-          description: 'ইনডোর ও আউটডোর ইউনিট জেট ক্লিনিং, ফিল্টার ও ড্রেন লাইন পরিষ্কার।',
-        },
-        {
-          title: 'Gas Refilling & Leakage Repair',
-          titleBn: 'গ্যাস রিফিলিং ও লিকেজ মেরামত',
-          description: 'নাইট্রোজেন প্রেসার টেস্ট, লিকেজ সিলিং এবং সঠিক গ্রেডের রেফ্রিজারেন্ট চার্জ।',
-        },
-        {
-          title: 'Cooling Problems & Fault Diagnosis',
-          titleBn: 'কুলিং সমস্যা ও ফল্ট ডায়াগনোসিস',
-          description: 'কম্প্রেসর, সেন্সর, থার্মোস্ট্যাট ও এয়ারফ্লো সংক্রান্ত সমস্যার নির্ভুল নির্ণয়।',
-        },
-        {
-          title: 'AC Electrical & Component Repair',
-          titleBn: 'এসি ইলেকট্রিক্যাল ও কম্পোনেন্ট মেরামত',
-          description: 'পিসিবি সার্কিট, ক্যাপাসিটর, কন্টাক্টর এবং ফ্যান মোটর মেরামত বা পরিবর্তন।',
-        },
+        { title: 'AC Installation & Removal', titleBn: 'এসি ইনস্টলেশন ও রিমুভাল' },
+        { title: 'General Servicing & Cleaning', titleBn: 'জেনারেল সার্ভিসিং ও ক্লিনিং' },
+        { title: 'Gas Refilling & Leakage Repair', titleBn: 'গ্যাস রিফিলিং ও লিকেজ মেরামত' },
+        { title: 'Cooling Problems & Fault Diagnosis', titleBn: 'কুলিং সমস্যা ও ফল্ট ডায়াগনোসিস' },
+        { title: 'AC Electrical & Component Repair', titleBn: 'এসি ইলেকট্রিক্যাল ও কম্পোনেন্ট মেরামত' },
       ],
       pricingItems: [
-        { name: 'General AC Servicing (Jet Wash)', nameBn: 'জেনারেল এসি সার্ভিসিং (জেট ওয়াশ)', priceAmount: 700, priceLabel: '৳৭০০ থেকে (ডেমো)', unit: 'প্রতি ইউনিট', isDemoPrice: true },
+        { name: 'General AC Servicing & Cleaning', nameBn: 'জেনারেল এসি সার্ভিসিং ও ক্লিনিং', priceAmount: 700, priceLabel: '৳৭০০ থেকে (ডেমো)', unit: 'প্রতি ইউনিট', isDemoPrice: true },
         { name: 'AC Installation (Split)', nameBn: 'এসি ইনস্টলেশন (স্প্লিট)', priceAmount: 1500, priceLabel: '৳১,৫০০ থেকে (ডেমো)', unit: 'প্রতি ইউনিট', isDemoPrice: true },
-        { name: 'AC Uninstallation / Removal', nameBn: 'এসি রিমুভাল', priceAmount: 800, priceLabel: '৳৮০০ থেকে (ডেমো)', unit: 'প্রতি ইউনিট', isDemoPrice: true },
-        { name: 'Gas Refill & Leakage Check', nameBn: 'গ্যাস রিফিলিং ও লিকেজ চেক', priceAmount: 1800, priceLabel: '৳১,৮০০ থেকে (ডেমো)', unit: 'কাজের ধরন অনুযায়ী', isDemoPrice: true },
-        { name: 'Fault Inspection & Diagnosis', nameBn: 'ফল্ট ইন্সপেকশন ও ডায়াগনোসিস', priceAmount: 400, priceLabel: '৳৪০০ (ডেমো)', unit: 'প্রতি ভিজিট', isDemoPrice: true },
+        { name: 'AC Removal / Uninstallation', nameBn: 'এসি রিমুভাল', priceAmount: 800, priceLabel: '৳৮০০ থেকে (ডেমো)', unit: 'প্রতি ইউনিট', isDemoPrice: true },
+        { name: 'Gas Refilling & Leakage Repair', nameBn: 'গ্যাস রিফিলিং ও লিকেজ মেরামত', priceAmount: 1800, priceLabel: '৳১,৮০০ থেকে (ডেমো)', unit: 'কাজের ধরন অনুযায়ী', isDemoPrice: true },
+        { name: 'Cooling & Fault Diagnosis', nameBn: 'কুলিং ও ফল্ট ডায়াগনোসিস', priceAmount: 400, priceLabel: '৳৪০০ (ডেমো)', unit: 'প্রতি ভিজিট', isDemoPrice: true },
       ],
       startingPrice: 700,
       isDemoPrice: true,
       estimatedDuration: '১–৩ ঘণ্টা',
       propertyTypes: ['Residential', 'Commercial', 'New Construction'],
-      benefits: [
-        'দক্ষ এসি টেকনিশিয়ান দ্বারা নিরাপদ কাজ',
-        'স্পষ্ট ও স্বচ্ছ ডেমো মূল্য তালিকা',
-        'কাজের পর ৫ দিনের ফ্রি সার্ভিস গ্যারান্টি',
-        'বাসা ও অফিস উভয় প্রপার্টির উপযোগী সেবা',
-      ],
-      faqs: [
-        {
-          question: 'এসিতে গ্যাস রিফিল করার আগে কি লিকেজ চেক করা হয়?',
-          answer: 'হ্যাঁ, গ্যাস রিফিলের আগে লিকেজ পরীক্ষা ও মেরামত করে তারপর সঠিক মাত্রায় গ্যাস চার্জ করা হয়।',
-        },
-        ...standardFaqs('এসি সার্ভিসিং'),
-      ],
+      benefits: ['দক্ষ এসি টেকনিশিয়ান', 'স্বচ্ছ ডেমো মূল্য তালিকা', '৫ দিনের ফ্রি সার্ভিস গ্যারান্টি'],
+      faqs: standardFaqs('এসি সার্ভিসিং'),
       icon: 'wind',
       illustrationType: 'ac',
       skillTags: ['এসি সার্ভিস', 'এসি ইনস্টলেশন', 'কুলিং রিপেয়ার'],
@@ -134,51 +103,26 @@ function buildServicesData(categoryMap) {
       nameEn: 'Refrigerator & Freezer Repair',
       slug: 'refrigerator-freezer-repair',
       description:
-        'Comprehensive servicing for refrigerators and deep freezers including cooling troubleshooting, gas refilling, leakage repair, compressor, and electrical fault repair.',
+        'Refrigerator & deep freezer servicing, cooling & temperature troubleshooting, gas refilling, leakage repair, compressor & electrical fault repair, and general maintenance.',
       descriptionBn:
-        'বাসা, রেস্তোরাঁ ও অফিসের সাধারণ ফ্রিজ ও ডিপ ফ্রিজারের সার্ভিসিং, কুলিং ও টেম্পারেচার সমস্যা, গ্যাস রিফিলিং, লিকেজ মেরামত এবং কম্প্রেসর-ইলেকট্রিক্যাল ফল্ট সমাধান।',
+        'সাধারণ ফ্রিজ ও ডিপ ফ্রিজারের সার্ভিসিং, কুলিং ও তাপমাত্রার সমস্যা, গ্যাস রিফিলিং, লিকেজ মেরামত, কম্প্রেসর ও ইলেকট্রিক্যাল ফল্ট সমাধান।',
       tasks: [
-        {
-          title: 'Refrigerator & Deep Freezer Servicing',
-          titleBn: 'রেফ্রিজারেটর ও ডিপ ফ্রিজার সার্ভিসিং',
-          description: 'ইন্টারনাল চেকআপ, কয়েল ক্লিনিং, ড্রেন ক্লিয়ারিং এবং ডোর গ্যাস্কেট পরীক্ষা।',
-        },
-        {
-          title: 'Cooling & Temperature Problems',
-          titleBn: 'কুলিং ও তাপমাত্রার সমস্যা সমাধান',
-          description: 'ডিফ্রস্ট সিস্টেম, থার্মোস্ট্যাট, সেন্সর এবং কুলিং ব্যালেন্স ঠিক করা।',
-        },
-        {
-          title: 'Gas Refilling & Leakage Repair',
-          titleBn: 'গ্যাস রিফিলিং ও লিকেজ মেরামত',
-          description: 'পাইপলাইন লিকেজ শনাক্তকরণ, ব্রেজিং এবং সঠিক রেফ্রিজারেন্ট চার্জ।',
-        },
-        {
-          title: 'Compressor & Electrical Fault Repair',
-          titleBn: 'কম্প্রেসর ও ইলেকট্রিক্যাল ফল্ট মেরামত',
-          description: 'রিলে, ওভারলোড প্রোটেক্টর, পিসিবি এবং কম্প্রেসর সংক্রান্ত কারিগরি মেরামত।',
-        },
-        {
-          title: 'General Maintenance',
-          titleBn: 'জেনারেল মেইনটেন্যান্স',
-          description: 'নিয়মিত রক্ষণাবেক্ষণ ও দীর্ঘস্থায়ী পারফরম্যান্সের জন্য পূর্ণাঙ্গ চেকআপ।',
-        },
+        { title: 'Refrigerator & Deep Freezer Servicing', titleBn: 'রেফ্রিজারেটর ও ডিপ ফ্রিজার সার্ভিসিং' },
+        { title: 'Cooling & Temperature Problems', titleBn: 'কুলিং ও তাপমাত্রার সমস্যা সমাধান' },
+        { title: 'Gas Refilling & Leakage Repair', titleBn: 'গ্যাস রিফিলিং ও লিকেজ মেরামত' },
+        { title: 'Compressor & Electrical Fault Repair', titleBn: 'কম্প্রেসর ও ইলেকট্রিক্যাল ফল্ট মেরামত' },
+        { title: 'General Maintenance', titleBn: 'জেনারেল মেইনটেন্যান্স' },
       ],
       pricingItems: [
-        { name: 'Cooling Diagnosis & Checkup', nameBn: 'কুলিং ডায়াগনোসিস ও চেকআপ', priceAmount: 400, priceLabel: '৳৪০০ থেকে (ডেমো)', unit: 'প্রতি ইউনিট', isDemoPrice: true },
-        { name: 'Gas Refill & Leakage Repair', nameBn: 'গ্যাস রিফিল ও লিকেজ মেরামত', priceAmount: 1600, priceLabel: '৳১,৬০০ থেকে (ডেমো)', unit: 'প্রতি ইউনিট', isDemoPrice: true },
-        { name: 'Thermostat / Relay Replacement', nameBn: 'থার্মোস্ট্যাট / রিলে রিপ্লেসমেন্ট (লেবার)', priceAmount: 550, priceLabel: '৳৫৫০ থেকে (ডেমো)', unit: 'লেবার চার্জ', isDemoPrice: true },
-        { name: 'Deep Freezer General Service', nameBn: 'ডিপ ফ্রিজার জেনারেল সার্ভিস', priceAmount: 650, priceLabel: '৳৬৫০ থেকে (ডেমো)', unit: 'প্রতি ইউনিট', isDemoPrice: true },
+        { name: 'Cooling & Temperature Diagnosis', nameBn: 'কুলিং ও টেম্পারেচার ডায়াগনোসিস', priceAmount: 400, priceLabel: '৳৪০০ থেকে (ডেমো)', unit: 'প্রতি ইউনিট', isDemoPrice: true },
+        { name: 'Gas Refilling & Leakage Repair', nameBn: 'গ্যাস রিফিলিং ও লিকেজ মেরামত', priceAmount: 1600, priceLabel: '৳১,৬০০ থেকে (ডেমো)', unit: 'প্রতি ইউনিট', isDemoPrice: true },
+        { name: 'Compressor / Electrical Repair (Labor)', nameBn: 'কম্প্রেসর ও ইলেকট্রিক্যাল মেরামত', priceAmount: 650, priceLabel: '৳৬৫০ থেকে (ডেমো)', unit: 'লেবার চার্জ', isDemoPrice: true },
       ],
       startingPrice: 400,
       isDemoPrice: true,
       estimatedDuration: '১–২.৫ ঘণ্টা',
       propertyTypes: ['Residential', 'Commercial'],
-      benefits: [
-        'সিঙ্গেল ডোর, ডাবল ডোর ও ডিপ ফ্রিজারের অভিজ্ঞ মিস্ত্রি',
-        'লিকেজ টেস্ট ও নিরাপদ গ্যাস চার্জিং',
-        '৫ দিনের ফ্রি সার্ভিস গ্যারান্টি (লেবার চার্জ)',
-      ],
+      benefits: ['অভিজ্ঞ ফ্রিজ টেকনিশিয়ান', 'নিরাপদ গ্যাস চার্জিং', '৫ দিনের ফ্রি সার্ভিস গ্যারান্টি'],
       faqs: standardFaqs('রেফ্রিজারেটর রিপেয়ার'),
       icon: 'snowflake',
       illustrationType: 'fridge',
@@ -189,22 +133,25 @@ function buildServicesData(categoryMap) {
     },
     {
       category: c1,
-      name: 'ইলেকট্রিক্যাল সার্ভিসিং, ওয়্যারিং ও ফল্ট রিপেয়ার',
-      nameEn: 'Electrical Servicing, Wiring & Fault Repair',
-      slug: 'electrical-servicing-wiring-fault-repair',
+      name: 'ইলেকট্রিক্যাল সার্ভিসিং',
+      nameEn: 'Electrical Servicing',
+      slug: 'electrical-servicing',
       description:
-        'Editable draft: Safe troubleshooting and repair for switches, sockets, circuit breakers, ceiling fans, lights, distribution boards, and internal wiring faults.',
+        'Electrical line & wiring repair, switch/socket & circuit breaker installation, light/fan & fixture installation, short circuit diagnosis, DB & MCB repair, and maintenance.',
       descriptionBn:
-        'খসড়া বিবরণ: সুইচ, সকেট, সার্কিট ব্রেকার (MCB), ফ্যান, লাইট, ডিবি বক্স এবং অভ্যন্তরীণ ওয়্যারিংয়ের শর্ট সার্কিট বা লোড সমস্যার নিরাপদ মেরামত।',
+        'ইলেকট্রিক্যাল লাইন ও ওয়্যারিং মেরামত, সুইচ, সকেট, সার্কিট ব্রেকার, লাইট ও ফ্যান ইনস্টলেশন, শর্ট সার্কিট ডায়াগনোসিস এবং ডিবি বক্স ও এমসিবি মেরামত।',
       tasks: [
-        { title: 'Switch, Socket & Regulator Repair', titleBn: 'সুইচ, সকেট ও রেগুলেটর মেরামত', description: 'ক্ষতিগ্রস্ত সুইচবোর্ড ও সকেট পরিবর্তন ও নিরাপদ সংযোগ।' },
-        { title: 'Circuit Breaker & DB Box Servicing', titleBn: 'সার্কিট ব্রেকার ও ডিবি বক্স সার্ভিসিং', description: 'ব্রেকার ট্রিপ করা, ওভারলোড ও আর্থিং পরীক্ষা।' },
-        { title: 'Fan, Light & Appliance Connection', titleBn: 'ফ্যান, লাইট ও যন্ত্রপাতির সংযোগ', description: 'সিলিং ফ্যান, ঝাড়বাতি, আইপিএস ও ওয়াটার হিটার লাইন চেক।' },
+        { title: 'Electrical Line & Wiring Repair', titleBn: 'ইলেকট্রিক্যাল লাইন ও ওয়্যারিং মেরামত' },
+        { title: 'Switch, Socket & Circuit Breaker Installation', titleBn: 'সুইচ, সকেট ও সার্কিট ব্রেকার ইনস্টলেশন' },
+        { title: 'Light, Fan & Electrical Fixture Installation', titleBn: 'লাইট, ফ্যান ও ইলেকট্রিক্যাল ফিক্সচার ইনস্টলেশন' },
+        { title: 'Short Circuit & Power Fault Diagnosis', titleBn: 'শর্ট সার্কিট ও পাওয়ার ফল্ট ডায়াগনোসিস' },
+        { title: 'Distribution Board (DB) & MCB Repair', titleBn: 'ডিস্ট্রিবিউশন বোর্ড (DB) ও MCB মেরামত' },
+        { title: 'Electrical Connection & Maintenance', titleBn: 'ইলেকট্রিক্যাল সংযোগ ও রক্ষণাবেক্ষণ' },
       ],
       pricingItems: [
-        { name: 'Switch / Socket Repair', nameBn: 'সুইচ ও সকেট মেরামত', priceAmount: 350, priceLabel: '৳৩৫০ থেকে (ডেমো)', unit: 'লেবার চার্জ', isDemoPrice: true },
-        { name: 'Ceiling Fan Installation / Repair', nameBn: 'সিলিং ফ্যান ইনস্টলেশন / মেরামত', priceAmount: 400, priceLabel: '৳৪০০ থেকে (ডেমো)', unit: 'প্রতি ফ্যান', isDemoPrice: true },
-        { name: 'Electrical Fault Troubleshooting', nameBn: 'ইলেকট্রিক্যাল ফল্ট ডায়াগনোসিস', priceAmount: 450, priceLabel: '৳৪৫০ থেকে (ডেমো)', unit: 'প্রতি ভিজিট', isDemoPrice: true },
+        { name: 'Switch / Socket / MCB Repair', nameBn: 'সুইচ, সকেট ও MCB মেরামত', priceAmount: 350, priceLabel: '৳৩৫০ থেকে (ডেমো)', unit: 'লেবার চার্জ', isDemoPrice: true },
+        { name: 'Light / Ceiling Fan Installation', nameBn: 'লাইট বা সিলিং ফ্যান ইনস্টলেশন', priceAmount: 400, priceLabel: '৳৪০০ থেকে (ডেমো)', unit: 'প্রতি ইউনিট', isDemoPrice: true },
+        { name: 'Short Circuit & DB Box Diagnosis', nameBn: 'শর্ট সার্কিট ও ডিবি বক্স চেকআপ', priceAmount: 450, priceLabel: '৳৪৫০ থেকে (ডেমো)', unit: 'প্রতি ভিজিট', isDemoPrice: true },
       ],
       startingPrice: 350,
       isDemoPrice: true,
@@ -216,25 +163,28 @@ function buildServicesData(categoryMap) {
       illustrationType: 'electrical',
       skillTags: ['ইলেকট্রিক্যাল', 'ওয়্যারিং', 'ফল্ট রিপেয়ার'],
       featured: true,
-      isDraftContent: true,
+      isDraftContent: false,
       displayOrder: 3,
     },
     {
       category: c1,
-      name: 'গ্যাস স্টোভ সার্ভিসিং ও রিপেয়ার',
-      nameEn: 'Gas Stove Servicing & Repair',
-      slug: 'gas-stove-servicing-repair',
+      name: 'গ্যাস স্টোভ সার্ভিসিং',
+      nameEn: 'Gas Stove Servicing',
+      slug: 'gas-stove-servicing',
       description:
-        'Editable draft: Gas stove burner cleaning, auto-ignition repair, gas valve servicing, and leakage safety inspection for domestic and commercial kitchens.',
+        'Gas stove & burner cleaning, burner/ignition & knob repair, gas leakage inspection, gas pipe & regulator replacement, and stove installation & maintenance.',
       descriptionBn:
-        'খসড়া বিবরণ: গ্যাসের চুলার বার্নার ক্লিনিং, অটো-ইগনিশন মেরামত, গ্যাস পাইপ/ভালভ লিকেজ পরীক্ষা ও নিরাপদ সার্ভিসিং।',
+        'গ্যাস স্টোভ ও বার্নার ক্লিনিং, বার্নার, ইগনিশন ও নব মেরামত, গ্যাস লিকেজ পরীক্ষা, পাইপ ও রেগুলেটর পরিবর্তন এবং চুলা ইনস্টলেশন ও রক্ষণাবেক্ষণ।',
       tasks: [
-        { title: 'Burner Cleaning & Flame Adjustment', titleBn: 'বার্নার ক্লিনিং ও ফ্লেম ঠিক করা', description: 'কম আগুন বা হলুদ শিখার সমস্যা সমাধান।' },
-        { title: 'Auto-Ignition & Knob Repair', titleBn: 'অটো-ইগনিশন ও নব মেরামত', description: 'স্পার্ক ইগনিশন ও সুইচ ভালভ সার্ভিসিং।' },
+        { title: 'Gas Stove & Burner Cleaning', titleBn: 'গ্যাস স্টোভ ও বার্নার ক্লিনিং' },
+        { title: 'Burner, Ignition & Knob Repair', titleBn: 'বার্নার, ইগনিশন ও নব মেরামত' },
+        { title: 'Gas Leakage Inspection', titleBn: 'গ্যাস লিকেজ পরীক্ষা' },
+        { title: 'Gas Pipe & Regulator Replacement', titleBn: 'গ্যাস পাইপ ও রেগুলেটর পরিবর্তন' },
+        { title: 'Stove Installation & Maintenance', titleBn: 'চুলা ইনস্টলেশন ও রক্ষণাবেক্ষণ' },
       ],
       pricingItems: [
-        { name: 'Single / Double Burner Servicing', nameBn: 'সিঙ্গেল / ডাবল বার্নার সার্ভিসিং', priceAmount: 400, priceLabel: '৳৪০০ থেকে (ডেমো)', unit: 'প্রতি চুলা', isDemoPrice: true },
-        { name: 'Auto-Ignition & Leakage Repair', nameBn: 'অটো-ইগনিশন ও লিকেজ মেরামত', priceAmount: 550, priceLabel: '৳৫৫০ থেকে (ডেমো)', unit: 'কাজের ধরন অনুযায়ী', isDemoPrice: true },
+        { name: 'Gas Stove & Burner Cleaning', nameBn: 'গ্যাস স্টোভ ও বার্নার ক্লিনিং', priceAmount: 400, priceLabel: '৳৪০০ থেকে (ডেমো)', unit: 'প্রতি চুলা', isDemoPrice: true },
+        { name: 'Ignition, Leakage & Regulator Service', nameBn: 'ইগনিশন, লিকেজ ও রেগুলেটর সার্ভিস', priceAmount: 550, priceLabel: '৳৫৫০ থেকে (ডেমো)', unit: 'লেবার চার্জ', isDemoPrice: true },
       ],
       startingPrice: 400,
       isDemoPrice: true,
@@ -246,7 +196,7 @@ function buildServicesData(categoryMap) {
       illustrationType: 'gas-stove',
       skillTags: ['গ্যাস স্টোভ', 'লিকেজ রিপেয়ার'],
       featured: false,
-      isDraftContent: true,
+      isDraftContent: false,
       displayOrder: 4,
     },
     {
@@ -255,12 +205,14 @@ function buildServicesData(categoryMap) {
       nameEn: 'Door Lock Repair, Replacement & Unlocking',
       slug: 'door-lock-repair-replacement-unlocking',
       description:
-        'Editable draft: Repairing jammed door locks, installing mortise, deadbolt, smart, or cylindrical locks, and safe door unlocking support.',
+        'Door lock repair & replacement, new lock installation, key & lock mechanism repair, and emergency door unlocking support.',
       descriptionBn:
-        'খসড়া বিবরণ: কাঠের ও মেটাল দরজার লক মেরামত, নতুন মর্টিজ বা স্মার্ট লক প্রতিস্থাপন এবং আটকে যাওয়া লক নিরাপদে আনলকিং।',
+        'দরজার লক মেরামত ও পরিবর্তন, নতুন লক ইনস্টলেশন, চাবি ও লক মেকানিজম মেরামত এবং জরুরি দরজা আনলকিং সেবা।',
       tasks: [
-        { title: 'Lock Repair & Cylinder Replacement', titleBn: 'লক মেরামত ও সিলিন্ডার বদলানো', description: 'জ্যাম হয়ে যাওয়া বা নষ্ট হ্যান্ডেল-লক ঠিক করা।' },
-        { title: 'New Door Lock Installation', titleBn: 'নতুন ডোর লক ইনস্টলেশন', description: 'মেইন ডোর, রুম ডোর ও অফিস ডোর লক ফিটিং।' },
+        { title: 'Door Lock Repair & Replacement', titleBn: 'ডোর লক মেরামত ও পরিবর্তন' },
+        { title: 'Lock Installation', titleBn: 'নতুন লক ইনস্টলেশন' },
+        { title: 'Key & Lock Mechanism Repair', titleBn: 'চাবি ও লক মেকানিজম মেরামত' },
+        { title: 'Emergency Door Unlocking', titleBn: 'জরুরি দরজা আনলকিং' },
       ],
       pricingItems: [
         { name: 'Door Lock Repair / Unlocking', nameBn: 'ডোর লক মেরামত / আনলকিং', priceAmount: 450, priceLabel: '৳৪৫০ থেকে (ডেমো)', unit: 'প্রতি লক', isDemoPrice: true },
@@ -276,37 +228,8 @@ function buildServicesData(categoryMap) {
       illustrationType: 'lock',
       skillTags: ['ডোর লক', 'হ্যান্ডিম্যান'],
       featured: false,
-      isDraftContent: true,
+      isDraftContent: false,
       displayOrder: 5,
-    },
-    {
-      category: c1,
-      name: 'উইন্ডো ও গ্লাস লক রিপেয়ার',
-      nameEn: 'Window & Glass Lock Repair',
-      slug: 'window-glass-lock-repair',
-      description:
-        'Editable draft: Sliding window lock, Thai aluminium latch, roller, and tempered glass door lock repair and adjustment.',
-      descriptionBn:
-        'খসড়া বিবরণ: থাই অ্যালুমিনিয়াম জানালার লক, হুইল/চাকা এবং গ্লাস ডোরের ফ্লোর স্প্রিং ও লক মেরামত।',
-      tasks: [
-        { title: 'Thai Window Lock & Wheel Repair', titleBn: 'থাই জানালা লক ও চাকা মেরামত', description: 'জ্যাম জানালা মসৃণ করা ও লক প্রতিস্থাপন।' },
-        { title: 'Glass Door Lock & Hinge Alignment', titleBn: 'গ্লাস ডোর লক ও হিঞ্জ অ্যালাইনমেন্ট', description: 'গ্লাস দরজার লক ও ক্লোজার ঠিক করা।' },
-      ],
-      pricingItems: [
-        { name: 'Window Lock Replacement (Labor)', nameBn: 'উইন্ডো লক রিপ্লেসমেন্ট (লেবার)', priceAmount: 350, priceLabel: '৳৩৫০ থেকে (ডেমো)', unit: 'প্রতি জানালা', isDemoPrice: true },
-      ],
-      startingPrice: 350,
-      isDemoPrice: true,
-      estimatedDuration: '১–২ ঘণ্টা',
-      propertyTypes: ['Residential', 'Commercial'],
-      benefits: ['থাই ও গ্লাস বিশেষজ্ঞ মিস্ত্রি', 'নির্ভুল ফিটিং', '৫ দিনের সার্ভিস গ্যারান্টি'],
-      faqs: standardFaqs('উইন্ডো ও গ্লাস লক রিপেয়ার'),
-      icon: 'key-round',
-      illustrationType: 'window-lock',
-      skillTags: ['থাই অ্যালুমিনিয়াম', 'গ্লাস ও লক'],
-      featured: false,
-      isDraftContent: true,
-      displayOrder: 6,
     },
     {
       category: c1,
@@ -314,28 +237,33 @@ function buildServicesData(categoryMap) {
       nameEn: 'Glass Installation & Repair',
       slug: 'glass-installation-repair',
       description:
-        'Editable draft: Broken window glass replacement, mirror mounting, shower enclosure glass repair, and silicone sealing.',
+        'Glass door & window installation, window lock & sliding window lock repair, broken glass replacement, glass partition installation, and fitting/adjustment.',
       descriptionBn:
-        'খসড়া বিবরণ: ভেঙে যাওয়া জানালার গ্লাস বদলানো, টেম্পার্ড গ্লাস মেরামত, আয়না বসানো ও সিলিকন সিলিং কাজ।',
+        'গ্লাস ডোর ও জানালা ইনস্টলেশন, উইন্ডো ও স্লাইডিং লক মেরামত, ভাঙা গ্লাস পরিবর্তন, গ্লাস পার্টিশন স্থাপন এবং গ্লাস ফিটিং ও অ্যাডজাস্টমেন্ট।',
       tasks: [
-        { title: 'Broken Glass Replacement', titleBn: 'ভাঙা গ্লাস পরিবর্তন', description: 'মাপ অনুযায়ী ক্লিয়ার, ফ্রস্টেড বা টেম্পার্ড গ্লাস স্থাপন।' },
-        { title: 'Silicone Sealing & Mirror Mounting', titleBn: 'সিলিকন সিলিং ও মিরর ফিটিং', description: 'পানি লিকেজ রোধে সিলিকন সিলিং।' },
+        { title: 'Glass Door & Window Installation', titleBn: 'গ্লাস ডোর ও জানালা ইনস্টলেশন' },
+        { title: 'Window Lock Repair & Replacement', titleBn: 'উইন্ডো লক মেরামত ও পরিবর্তন' },
+        { title: 'Sliding Window Lock Repair', titleBn: 'স্লাইডিং উইন্ডো লক মেরামত' },
+        { title: 'Broken Glass Replacement', titleBn: 'ভাঙা গ্লাস পরিবর্তন' },
+        { title: 'Glass Partition Installation', titleBn: 'গ্লাস পার্টিশন ইনস্টলেশন' },
+        { title: 'Glass Fitting & Adjustment', titleBn: 'গ্লাস ফিটিং ও অ্যাডজাস্টমেন্ট' },
       ],
       pricingItems: [
-        { name: 'Glass Repair / Replacement Visit', nameBn: 'গ্লাস মেরামত ও ফিটিং (লেবার)', priceAmount: 500, priceLabel: '৳৫০০ থেকে (ডেমো)', unit: 'কাজের পরিধি অনুযায়ী', isDemoPrice: true },
+        { name: 'Window / Sliding Lock Repair', nameBn: 'উইন্ডো / স্লাইডিং লক মেরামত', priceAmount: 350, priceLabel: '৳৩৫০ থেকে (ডেমো)', unit: 'প্রতি জানালা', isDemoPrice: true },
+        { name: 'Broken Glass Replacement & Fitting', nameBn: 'ভাঙা গ্লাস পরিবর্তন ও ফিটিং', priceAmount: 550, priceLabel: '৳৫৫০ থেকে (ডেমো)', unit: 'লেবার চার্জ', isDemoPrice: true },
       ],
-      startingPrice: 500,
+      startingPrice: 350,
       isDemoPrice: true,
       estimatedDuration: '১.৫–৩ ঘণ্টা',
       propertyTypes: ['Residential', 'Commercial', 'New Construction'],
-      benefits: ['সতর্ক হ্যান্ডলিং', 'সঠিক মেজারমেন্ট', '৫ দিনের সার্ভিস গ্যারান্টি'],
+      benefits: ['থাই ও গ্লাস বিশেষজ্ঞ মিস্ত্রি', 'নির্ভুল মেজারমেন্ট', '৫ দিনের সার্ভিস গ্যারান্টি'],
       faqs: standardFaqs('গ্লাস ইনস্টলেশন ও রিপেয়ার'),
       icon: 'layers',
       illustrationType: 'glass',
-      skillTags: ['গ্লাস', 'থাই অ্যালুমিনিয়াম'],
+      skillTags: ['গ্লাস', 'থাই অ্যালুমিনিয়াম', 'গ্লাস ও লক'],
       featured: false,
-      isDraftContent: true,
-      displayOrder: 7,
+      isDraftContent: false,
+      displayOrder: 6,
     },
     {
       category: c1,
@@ -343,29 +271,32 @@ function buildServicesData(categoryMap) {
       nameEn: 'Plumbing & Water Line Repair',
       slug: 'plumbing-water-line-repair',
       description:
-        'Editable draft: Pipe leakage repair, blocked drain clearing, water motor line check, and concealed/exposed pipeline repair.',
+        'Water pipe leakage repair, water line installation & replacement, tap/valve & pipe repair, water pressure & drainage problems, and bathroom & kitchen plumbing.',
       descriptionBn:
-        'খসড়া বিবরণ: পানির পাইপ লিকেজ মেরামত, ড্রেন ব্লক পরিষ্কার, মোটর লাইন ও কনসিলড/এক্সপোজড ওয়াটার লাইনের দ্রুত সমাধান।',
+        'পানির পাইপ লিকেজ মেরামত, ওয়াটার লাইন ইনস্টলেশন ও পরিবর্তন, ট্যাপ, ভালভ ও পাইপ মেরামত, পানির প্রেসার ও ড্রেইনেজ সমস্যা এবং বাথরুম ও কিচেন প্লাম্বিং।',
       tasks: [
-        { title: 'Water Pipe Leakage Repair', titleBn: 'পানির পাইপ লিকেজ মেরামত', description: 'uPVC, CPVC ও GI পাইপের জয়েন্ট ও লিকেজ ঠিক করা।' },
-        { title: 'Drain & Blockage Clearing', titleBn: 'ড্রেন ও পাইপলাইন ব্লক পরিষ্কার', description: 'বাথরুম, কিচেন ও ফ্লোর ড্রেনের জট খোলা।' },
+        { title: 'Water Pipe Leakage Repair', titleBn: 'পানির পাইপ লিকেজ মেরামত' },
+        { title: 'Water Line Installation & Replacement', titleBn: 'ওয়াটার লাইন ইনস্টলেশন ও পরিবর্তন' },
+        { title: 'Tap, Valve & Pipe Repair', titleBn: 'ট্যাপ, ভালভ ও পাইপ মেরামত' },
+        { title: 'Water Pressure & Drainage Problems', titleBn: 'ওয়াটার প্রেসার ও ড্রেইনেজ সমস্যা সমাধান' },
+        { title: 'Bathroom & Kitchen Plumbing', titleBn: 'বাথরুম ও কিচেন প্লাম্বিং' },
       ],
       pricingItems: [
-        { name: 'Pipe Leakage Repair', nameBn: 'পাইপ লিকেজ মেরামত', priceAmount: 400, priceLabel: '৳৪০০ থেকে (ডেমো)', unit: 'লেবার চার্জ', isDemoPrice: true },
-        { name: 'Drain Blockage Clearing', nameBn: 'ড্রেন ব্লকেজ ক্লিয়ারিং', priceAmount: 500, priceLabel: '৳৫০০ থেকে (ডেমো)', unit: 'প্রতি লাইন', isDemoPrice: true },
+        { name: 'Pipe Leakage & Tap Repair', nameBn: 'পাইপ লিকেজ ও ট্যাপ মেরামত', priceAmount: 400, priceLabel: '৳৪০০ থেকে (ডেমো)', unit: 'লেবার চার্জ', isDemoPrice: true },
+        { name: 'Drainage & Pressure Troubleshooting', nameBn: 'ড্রেইনেজ ও প্রেসার সমস্যা সমাধান', priceAmount: 500, priceLabel: '৳৫০০ থেকে (ডেমো)', unit: 'প্রতি লাইন', isDemoPrice: true },
       ],
       startingPrice: 400,
       isDemoPrice: true,
       estimatedDuration: '১–২.৫ ঘণ্টা',
       propertyTypes: ['Residential', 'Commercial'],
-      benefits: ['অভিজ্ঞ প্লাম্বার', 'কম সময়ে লিকেজ সমাধান', '৫ দিনের সার্ভিস গ্যারান্টি'],
+      benefits: ['অভিজ্ঞ প্লাম্বার', 'দ্রুত লিকেজ সমাধান', '৫ দিনের সার্ভিস গ্যারান্টি'],
       faqs: standardFaqs('প্লাম্বিং ও ওয়াটার লাইন'),
       icon: 'droplets',
       illustrationType: 'plumbing',
       skillTags: ['প্লাম্বিং', 'ওয়াটার লাইন'],
       featured: true,
-      isDraftContent: true,
-      displayOrder: 8,
+      isDraftContent: false,
+      displayOrder: 7,
     },
     {
       category: c1,
@@ -373,16 +304,22 @@ function buildServicesData(categoryMap) {
       nameEn: 'Sanitary Fittings Installation & Repair',
       slug: 'sanitary-fittings-installation-repair',
       description:
-        'Editable draft: Commode, flush tank, shower mixer, hand shower, and bathroom accessory installation and repair.',
+        'Basin installation & replacement, commode/toilet repair & installation, shower & bathroom fittings, mixer tap installation, flush system repair, and drainage maintenance.',
       descriptionBn:
-        'খসড়া বিবরণ: কমোড, ফ্ল্যাশ ট্যাংক, শাওয়ার মিক্সার, পুশ শাওয়ার ও বাথরুম এক্সেসরিজ ইনস্টলেশন ও মেরামত।',
+        'বেসিন ইনস্টলেশন ও পরিবর্তন, কমোড মেরামত ও স্থাপন, শাওয়ার ও মিক্সার ট্যাপ ফিটিংস, ফ্ল্যাশ সিস্টেম মেরামত, পাইপ লিকেজ ও ব্লকেজ সমাধান।',
       tasks: [
-        { title: 'Commode & Flush Tank Repair', titleBn: 'কমোড ও ফ্ল্যাশ ট্যাংক মেরামত', description: 'ফ্ল্যাশ লিকেজ, ইনলেট ভালভ ও সিট কভার পরিবর্তন।' },
-        { title: 'Shower & Bathroom Accessories Fitting', titleBn: 'শাওয়ার ও বাথরুম ফিটিংস বসানো', description: 'শাওয়ার সেট, অ্যাঙ্গেল স্টপ কক ও হোল্ডার স্থাপন।' },
+        { title: 'Basin Installation & Replacement', titleBn: 'বেসিন ইনস্টলেশন ও পরিবর্তন' },
+        { title: 'Commode & Toilet Repair, Installation', titleBn: 'কমোড ও টয়লেট মেরামত ও ইনস্টলেশন' },
+        { title: 'Shower & Bathroom Fittings Installation', titleBn: 'শাওয়ার ও বাথরুম ফিটিংস ইনস্টলেশন' },
+        { title: 'Mixer & Shower Tap Installation', titleBn: 'মিক্সার ও শাওয়ার ট্যাপ ইনস্টলেশন' },
+        { title: 'Pipe Leakage & Blockage Repair', titleBn: 'পাইপ লিকেজ ও ব্লকেজ মেরামত' },
+        { title: 'Flush System Repair', titleBn: 'ফ্ল্যাশ সিস্টেম মেরামত' },
+        { title: 'Sanitary Fixture Replacement', titleBn: 'স্যানিটারি ফিক্সচার পরিবর্তন' },
+        { title: 'Drainage Pipeline Maintenance', titleBn: 'ড্রেইনেজ পাইপলাইন রক্ষণাবেক্ষণ' },
       ],
       pricingItems: [
-        { name: 'Flush Tank / Commode Repair', nameBn: 'ফ্ল্যাশ ট্যাংক / কমোড মেরামত', priceAmount: 450, priceLabel: '৳৪৫০ থেকে (ডেমো)', unit: 'লেবার চার্জ', isDemoPrice: true },
-        { name: 'New Commode Installation', nameBn: 'নতুন কমোড ইনস্টলেশন', priceAmount: 1200, priceLabel: '৳১,২০০ থেকে (ডেমো)', unit: 'প্রতি ইউনিট', isDemoPrice: true },
+        { name: 'Flush System / Mixer Tap Repair', nameBn: 'ফ্ল্যাশ সিস্টেম / মিক্সার ট্যাপ মেরামত', priceAmount: 450, priceLabel: '৳৪৫০ থেকে (ডেমো)', unit: 'লেবার চার্জ', isDemoPrice: true },
+        { name: 'Basin / Commode Installation', nameBn: 'বেসিন / কমোড ইনস্টলেশন', priceAmount: 950, priceLabel: '৳৯৫০ থেকে (ডেমো)', unit: 'প্রতি ইউনিট', isDemoPrice: true },
       ],
       startingPrice: 450,
       isDemoPrice: true,
@@ -394,55 +331,28 @@ function buildServicesData(categoryMap) {
       illustrationType: 'sanitary',
       skillTags: ['প্লাম্বিং', 'স্যানিটারি'],
       featured: false,
-      isDraftContent: true,
-      displayOrder: 9,
+      isDraftContent: false,
+      displayOrder: 8,
     },
     {
       category: c1,
-      name: 'বেসিন, কল ও পাইপলাইন রিপেয়ার',
-      nameEn: 'Basin, Faucet & Pipeline Repair',
-      slug: 'basin-faucet-pipeline-repair',
-      description:
-        'Editable draft: Basin installation, sink waste pipe replacement, tap/bibcock change, and mixer faucet repair.',
-      descriptionBn:
-        'খসড়া বিবরণ: বেসিন ও কিচেন সিংক বসানো, ট্যাপ বা কল পরিবর্তন, ওয়েস্ট পাইপ লিকেজ মেরামত এবং মিক্সার কল সার্ভিসিং।',
-      tasks: [
-        { title: 'Tap / Faucet Replacement', titleBn: 'কল ও মিক্সার ট্যাপ পরিবর্তন', description: 'পানি পড়া বন্ধ করা ও নতুন ট্যাপ লাগানো।' },
-        { title: 'Basin & Sink Waste Line Repair', titleBn: 'বেসিন ও সিংক পাইপ মেরামত', description: 'সিফন ও ড্রেন পাইপ পরিবর্তন।' },
-      ],
-      pricingItems: [
-        { name: 'Tap / Bibcock Replacement', nameBn: 'ট্যাপ বা কল পরিবর্তন', priceAmount: 300, priceLabel: '৳৩০০ থেকে (ডেমো)', unit: 'প্রতি কল', isDemoPrice: true },
-        { name: 'Basin Installation', nameBn: 'বেসিন ইনস্টলেশন', priceAmount: 800, priceLabel: '৳৮০০ থেকে (ডেমো)', unit: 'প্রতি বেসিন', isDemoPrice: true },
-      ],
-      startingPrice: 300,
-      isDemoPrice: true,
-      estimatedDuration: '৪৫–৯০ মিনিট',
-      propertyTypes: ['Residential', 'Commercial'],
-      benefits: ['দ্রুত সমাধান', 'লিকেজ-মুক্ত ফিটিং', '৫ দিনের সার্ভিস গ্যারান্টি'],
-      faqs: standardFaqs('বেসিন ও কল রিপেয়ার'),
-      icon: 'pipette',
-      illustrationType: 'faucet',
-      skillTags: ['প্লাম্বিং', 'স্যানিটারি'],
-      featured: false,
-      isDraftContent: true,
-      displayOrder: 10,
-    },
-    {
-      category: c1,
-      name: 'ওয়াটার পিউরিফায়ার ইনস্টলেশন ও সার্ভিসিং',
+      name: 'ওয়াটার পিউরিফায়ার ইনস্টলেশন, সার্ভিসিং ও মেইনটেন্যান্স',
       nameEn: 'Water Purifier Installation, Servicing & Maintenance',
       slug: 'water-purifier-installation-servicing-maintenance',
       description:
-        'Editable draft: RO/UV water purifier installation, cartridge & membrane replacement, TDS testing, and regular maintenance.',
+        'Water purifier installation, filter & cartridge replacement, water leakage inspection, water flow & purification troubleshooting, and regular maintenance.',
       descriptionBn:
-        'খসড়া বিবরণ: RO ও UV ওয়াটার পিউরিফায়ার ইনস্টলেশন, ফিল্টার কার্টিজ ও মেমব্রেন পরিবর্তন এবং নিয়মিত রক্ষণাবেক্ষণ।',
+        'ওয়াটার পিউরিফায়ার ইনস্টলেশন, ফিল্টার ও কার্টিজ পরিবর্তন, পানি লিকেজ পরীক্ষা, পানির প্রবাহ ও পিউরিফিকেশন সমস্যা সমাধান এবং নিয়মিত সার্ভিসিং।',
       tasks: [
-        { title: 'Purifier Installation & Relocation', titleBn: 'পিউরিফায়ার ইনস্টলেশন ও স্থানান্তর', description: 'দেয়ালে মাউন্টিং ও ইনলেট-আউটলেট সংযোগ।' },
-        { title: 'Filter Cartridge & Servicing', titleBn: 'ফিল্টার পরিবর্তন ও সার্ভিসিং', description: 'সেডিমেন্ট, কার্বন ও RO মেমব্রেন চেকআপ ও পরিবর্তন।' },
+        { title: 'Water Purifier Installation', titleBn: 'ওয়াটার পিউরিফায়ার ইনস্টলেশন' },
+        { title: 'Filter & Cartridge Replacement', titleBn: 'ফিল্টার ও কার্টিজ পরিবর্তন' },
+        { title: 'Water Leakage Inspection', titleBn: 'পানি লিকেজ পরীক্ষা' },
+        { title: 'Water Flow & Purification Problems', titleBn: 'ওয়াটার ফ্লো ও পিউরিফিকেশন সমস্যা সমাধান' },
+        { title: 'Regular Servicing & Maintenance', titleBn: 'নিয়মিত সার্ভিসিং ও রক্ষণাবেক্ষণ' },
       ],
       pricingItems: [
         { name: 'Water Purifier Installation', nameBn: 'ওয়াটার পিউরিফায়ার ইনস্টলেশন', priceAmount: 650, priceLabel: '৳৬৫০ থেকে (ডেমো)', unit: 'প্রতি ইউনিট', isDemoPrice: true },
-        { name: 'Routine Purifier Servicing (Labor)', nameBn: 'রুটিন সার্ভিসিং (লেবার)', priceAmount: 450, priceLabel: '৳৪৫০ থেকে (ডেমো)', unit: 'প্রতি সার্ভিস', isDemoPrice: true },
+        { name: 'Filter Replacement & Servicing (Labor)', nameBn: 'ফিল্টার পরিবর্তন ও সার্ভিসিং (লেবার)', priceAmount: 450, priceLabel: '৳৪৫০ থেকে (ডেমো)', unit: 'প্রতি সার্ভিস', isDemoPrice: true },
       ],
       startingPrice: 450,
       isDemoPrice: true,
@@ -454,27 +364,30 @@ function buildServicesData(categoryMap) {
       illustrationType: 'purifier',
       skillTags: ['ওয়াটার পিউরিফায়ার', 'প্লাম্বিং'],
       featured: false,
-      isDraftContent: true,
-      displayOrder: 11,
+      isDraftContent: false,
+      displayOrder: 9,
     },
 
-    // ================= CATEGORY 02: PROPERTY MAINTENANCE & SUPPORT =================
+    // ================= 02. PROPERTY MAINTENANCE & SUPPORT (5 Services) =================
     {
       category: c2,
       name: 'রেসিডেনশিয়াল ও কমার্শিয়াল ক্লিনিং',
       nameEn: 'Residential & Commercial Cleaning',
       slug: 'residential-commercial-cleaning',
       description:
-        'Editable draft: Deep cleaning for apartments, houses, offices, kitchens, washrooms, water tanks, and post-renovation spaces.',
+        'Complete home & office cleaning, kitchen & bathroom deep cleaning, floor/wall/window cleaning, sofa & carpet cleaning, and move-in/move-out cleaning.',
       descriptionBn:
-        'খসড়া বিবরণ: বাসা, অফিস, কিচেন, ওয়াশরুম, ওয়াটার ট্যাংক এবং রেনোভেশন-পরবর্তী ডিপ ক্লিনিং সেবা।',
+        'সম্পূর্ণ বাসা ও অফিস ক্লিনিং, কিচেন ও বাথরুম ডিপ ক্লিনিং, ফ্লোর, দেয়াল ও জানালা পরিষ্কার, সোফা ও কার্পেট ক্লিনিং এবং মুভ-ইন/মুভ-আউট ক্লিনিং।',
       tasks: [
-        { title: 'Full Home / Office Deep Cleaning', titleBn: 'হোম ও অফিস ডিপ ক্লিনিং', description: 'ফ্লোর, জানালা, ফার্নিচার ও সারফেস পরিষ্কার ও জীবাণুমুক্তকরণ।' },
-        { title: 'Kitchen, Bathroom & Tank Cleaning', titleBn: 'কিচেন, বাথরুম ও পানির ট্যাংক ক্লিনিং', description: 'দাগ, তেল-চিটচিটে ভাব ও শ্যাওলা পরিষ্কার।' },
+        { title: 'Complete Home & Office Cleaning', titleBn: 'সম্পূর্ণ হোম ও অফিস ক্লিনিং' },
+        { title: 'Kitchen & Bathroom Deep Cleaning', titleBn: 'কিচেন ও বাথরুম ডিপ ক্লিনিং' },
+        { title: 'Floor, Wall & Window Cleaning', titleBn: 'ফ্লোর, ওয়াল ও জানালা ক্লিনিং' },
+        { title: 'Sofa & Carpet Cleaning', titleBn: 'সোফা ও কার্পেট ক্লিনিং' },
+        { title: 'Move-in & Move-out Cleaning', titleBn: 'মুভ-ইন ও মুভ-আউট ক্লিনিং' },
       ],
       pricingItems: [
-        { name: 'Kitchen / Washroom Deep Clean', nameBn: 'কিচেন / ওয়াশরুম ডিপ ক্লিন', priceAmount: 1200, priceLabel: '৳১,২০০ থেকে (ডেমো)', unit: 'প্রতি ইউনিট', isDemoPrice: true },
-        { name: 'Full Apartment Deep Cleaning', nameBn: 'সম্পূর্ণ ফ্ল্যাট ডিপ ক্লিনিং', priceAmount: 3500, priceLabel: '৳৩,৫০০ থেকে (ডেমো)', unit: 'আয়তন অনুযায়ী', isDemoPrice: true },
+        { name: 'Kitchen & Bathroom Deep Cleaning', nameBn: 'কিচেন ও বাথরুম ডিপ ক্লিনিং', priceAmount: 1200, priceLabel: '৳১,২০০ থেকে (ডেমো)', unit: 'প্রতি ইউনিট', isDemoPrice: true },
+        { name: 'Complete Home / Office Deep Clean', nameBn: 'সম্পূর্ণ বাসা / অফিস ডিপ ক্লিনিং', priceAmount: 3500, priceLabel: '৳৩,৫০০ থেকে (ডেমো)', unit: 'আয়তন অনুযায়ী', isDemoPrice: true },
       ],
       startingPrice: 1200,
       isDemoPrice: true,
@@ -486,8 +399,8 @@ function buildServicesData(categoryMap) {
       illustrationType: 'cleaning',
       skillTags: ['ক্লিনিং', 'প্রপার্টি সাপোর্ট'],
       featured: true,
-      isDraftContent: true,
-      displayOrder: 12,
+      isDraftContent: false,
+      displayOrder: 10,
     },
     {
       category: c2,
@@ -495,15 +408,18 @@ function buildServicesData(categoryMap) {
       nameEn: 'Home & Office Relocation Services',
       slug: 'home-office-relocation-services',
       description:
-        'Editable draft: Safe packing, furniture disassembly/reassembly, loading, transport coordination, and unpacking for home or office shifting.',
+        'Household & office shifting, furniture & equipment moving, packing & unpacking assistance, loading & unloading, and transportation & relocation support.',
       descriptionBn:
-        'খসড়া বিবরণ: বাসা ও অফিস পরিবর্তনের জন্য নিরাপদ প্যাকিং, ফার্নিচার খোলা ও সেট করা, লোডিং ও আনলোডিং সমন্বয় সেবা।',
+        'বাসা ও অফিস শিফটিং, ফার্নিচার ও অফিস যন্ত্রপাতি স্থানান্তর, প্যাকিং ও আনপ্যাকিং সহায়তা, লোডিং ও আনলোডিং এবং পরিবহন সমন্বয় সেবা।',
       tasks: [
-        { title: 'Packing & Protective Wrapping', titleBn: 'নিরাপদ প্যাকিং ও র‍্যাপিং', description: 'ভঙ্গুর ও ভারী আসবাবের সুরক্ষিত প্যাকিং।' },
-        { title: 'Furniture & Appliance Disassembly', titleBn: 'ফার্নিচার ও যন্ত্রপাতি খোলা-লাগানো', description: 'খাট, আলমারি, এসি ও ওয়াশিং মেশিন রিলোকেশন সাপোর্ট।' },
+        { title: 'Household & Office Shifting', titleBn: 'বাসা ও অফিস শিফটিং' },
+        { title: 'Furniture & Equipment Moving', titleBn: 'ফার্নিচার ও ইকুইপমেন্ট মুভিং' },
+        { title: 'Packing & Unpacking Assistance', titleBn: 'প্যাকিং ও আনপ্যাকিং সহায়তা' },
+        { title: 'Loading & Unloading', titleBn: 'লোডিং ও আনলোডিং' },
+        { title: 'Transportation & Relocation Support', titleBn: 'ট্রান্সপোর্টেশন ও রিলোকেশন সাপোর্ট' },
       ],
       pricingItems: [
-        { name: '1-BHK / Studio Shifting Support', nameBn: 'ছোট বাসা / স্টুডিও শিফটিং', priceAmount: 4500, priceLabel: '৳৪,৫০০ থেকে (ডেমো)', unit: 'দূরত্ব ও মালামাল অনুযায়ী', isDemoPrice: true },
+        { name: 'Household Shifting Support', nameBn: 'বাসা শিফটিং সাপোর্ট (ডেমো)', priceAmount: 4500, priceLabel: '৳৪,৫০০ থেকে (ডেমো)', unit: 'দূরত্ব ও মালামাল অনুযায়ী', isDemoPrice: true },
         { name: 'Office Relocation Assessment', nameBn: 'অফিস রিলোকেশন (কাস্টম কোট)', priceAmount: 8000, priceLabel: '৳৮,০০০ থেকে (ডেমো)', unit: 'পরিদর্শন সাপেক্ষে', isDemoPrice: true },
       ],
       startingPrice: 4500,
@@ -516,38 +432,8 @@ function buildServicesData(categoryMap) {
       illustrationType: 'shifting',
       skillTags: ['শিফটিং', 'রিলোকেশন', 'হ্যান্ডিম্যান'],
       featured: false,
-      isDraftContent: true,
-      displayOrder: 13,
-    },
-    {
-      category: c2,
-      name: 'ইনটেরিয়র ও এক্সটেরিয়র ওয়াল পেইন্টিং',
-      nameEn: 'Interior & Exterior Wall Painting',
-      slug: 'interior-exterior-wall-painting',
-      description:
-        'Editable draft: Plastic paint, distemper, damp wall treatment, putty finishing, and weather-coat exterior wall painting.',
-      descriptionBn:
-        'খসড়া বিবরণ: বাসা ও অফিসের অভ্যন্তরীণ ও বাহ্যিক দেয়ালে ড্যাম্প ট্রিটমেন্ট, পুটিং, প্লাস্টিক পেইন্ট ও ওয়েদার কোট রঙের কাজ।',
-      tasks: [
-        { title: 'Surface Preparation & Damp Treatment', titleBn: 'সারফেস প্রস্তুতি ও ড্যাম্প ট্রিটমেন্ট', description: 'দেয়ালের ফাটল, স্যাঁতসেঁতে ভাব ও সিলার প্রাইমিং।' },
-        { title: 'Plastic, Luxury & Weather Coat Painting', titleBn: 'প্লাস্টিক ও ওয়েদার কোট পেইন্টিং', description: 'পরিচ্ছন্ন ফিনিশিং ও রঙের টেকসই প্রলেপ।' },
-      ],
-      pricingItems: [
-        { name: 'Per Sq. Ft. Labor Estimate', nameBn: 'প্রতি বর্গফুট রঙের কাজ (ডেমো)', priceAmount: 18, priceLabel: '৳১৮/বর্গফুট থেকে (ডেমো)', unit: 'প্রতি বর্গফুট', isDemoPrice: true },
-        { name: 'Single Room Repainting', nameBn: 'সিঙ্গেল রুম রিপেইন্টিং', priceAmount: 2800, priceLabel: '৳২,৮০০ থেকে (ডেমো)', unit: 'রুমের সাইজ অনুযায়ী', isDemoPrice: true },
-      ],
-      startingPrice: 1800,
-      isDemoPrice: true,
-      estimatedDuration: '১–৪ দিন',
-      propertyTypes: ['Residential', 'Commercial'],
-      benefits: ['পরিপাটি কভারিং ও পরিষ্কার হস্তান্তর', 'অভিজ্ঞ পেইন্টার টিম'],
-      faqs: standardFaqs('ওয়াল পেইন্টিং'),
-      icon: 'paintbrush',
-      illustrationType: 'painting',
-      skillTags: ['রং ও পেইন্টিং', 'ইনটেরিয়র'],
-      featured: true,
-      isDraftContent: true,
-      displayOrder: 14,
+      isDraftContent: false,
+      displayOrder: 11,
     },
     {
       category: c2,
@@ -555,15 +441,18 @@ function buildServicesData(categoryMap) {
       nameEn: 'Interior Decoration & Renovation',
       slug: 'interior-decoration-renovation',
       description:
-        'Editable draft: False ceiling, wall paneling, kitchen cabinet updates, partition works, and functional space renovation.',
+        'Home & office interior decoration, room & space renovation, false ceiling installation & repair, wall design & decorative finishing, and kitchen & bathroom renovation.',
       descriptionBn:
-        'খসড়া বিবরণ: ফলস সিলিং, ওয়াল প্যানেলিং, কিচেন ক্যাবিনেট আপগ্রেড, অফিস পার্টিশন ও প্রপার্টি রেনোভেশন সলিউশন।',
+        'বাসা ও অফিসের ইনটেরিয়র ডেকোরেশন, রুম ও স্পেস রেনোভেশন, ফলস সিলিং স্থাপন ও মেরামত, ওয়াল ডিজাইন ও ডেকোরেটিভ ফিনিশিং এবং কিচেন ও বাথরুম রেনোভেশন।',
       tasks: [
-        { title: 'Gypsum False Ceiling & Lighting', titleBn: 'জিপসাম ফলস সিলিং ও লাইটিং', description: 'আধুনিক সিলিং ডিজাইন ও কনসিলড লাইট স্থাপন।' },
-        { title: 'Cabinetry, Partition & Remodeling', titleBn: 'ক্যাবিনেট, পার্টিশন ও রিমডেলিং', description: 'কাঠ, বোর্ড ও অ্যালুমিনিয়াম পার্টিশন রেনোভেশন।' },
+        { title: 'Home & Office Interior Decoration', titleBn: 'হোম ও অফিস ইনটেরিয়র ডেকোরেশন' },
+        { title: 'Room & Space Renovation', titleBn: 'রুম ও স্পেস রেনোভেশন' },
+        { title: 'False Ceiling Installation & Repair', titleBn: 'ফলস সিলিং ইনস্টলেশন ও মেরামত' },
+        { title: 'Wall Design & Decorative Finishing', titleBn: 'ওয়াল ডিজাইন ও ডেকোরেটিভ ফিনিশিং' },
+        { title: 'Kitchen & Bathroom Renovation', titleBn: 'কিচেন ও বাথরুম রেনোভেশন' },
       ],
       pricingItems: [
-        { name: 'On-Site Renovation Survey', nameBn: 'সাইট পরিদর্শন ও ডিজাইন এস্টিমেট', priceAmount: 500, priceLabel: '৳৫০০ (ডেমো)', unit: 'প্রজেক্ট সমন্বয়যোগ্য', isDemoPrice: true },
+        { name: 'On-Site Renovation Survey & Estimate', nameBn: 'সাইট পরিদর্শন ও রেনোভেশন এস্টিমেট', priceAmount: 500, priceLabel: '৳৫০০ (ডেমো)', unit: 'প্রজেক্ট সমন্বয়যোগ্য', isDemoPrice: true },
       ],
       startingPrice: 500,
       isDemoPrice: true,
@@ -575,8 +464,41 @@ function buildServicesData(categoryMap) {
       illustrationType: 'renovation',
       skillTags: ['ইনটেরিয়র', 'রেনোভেশন', 'কার্পেন্ট্রি'],
       featured: false,
-      isDraftContent: true,
-      displayOrder: 15,
+      isDraftContent: false,
+      displayOrder: 12,
+    },
+    {
+      category: c2,
+      name: 'ইনটেরিয়র ও এক্সটেরিয়র ওয়াল পেইন্টিং',
+      nameEn: 'Interior & Exterior Wall Painting',
+      slug: 'interior-exterior-wall-painting',
+      description:
+        'New wall painting, interior & exterior repainting, wall putty & surface preparation, crack filling & surface repair, and decorative wall finishing.',
+      descriptionBn:
+        'নতুন দেয়ালে রঙ, অভ্যন্তরীণ ও বাহ্যিক রিপেইন্টিং, ওয়াল পুটিং ও সারফেস প্রস্তুতি, ফাটল মেরামত এবং ডেকোরেটিভ ওয়াল ফিনিশিং।',
+      tasks: [
+        { title: 'New Wall Painting', titleBn: 'নতুন ওয়াল পেইন্টিং' },
+        { title: 'Interior & Exterior Repainting', titleBn: 'ইনটেরিয়র ও এক্সটেরিয়র রিপেইন্টিং' },
+        { title: 'Wall Putty & Surface Preparation', titleBn: 'ওয়াল পুটিং ও সারফেস প্রস্তুতি' },
+        { title: 'Crack Filling & Surface Repair', titleBn: 'ক্র্যাক ফিলিং ও সারফেস মেরামত' },
+        { title: 'Decorative Wall Finishing', titleBn: 'ডেকোরেটিভ ওয়াল ফিনিশিং' },
+      ],
+      pricingItems: [
+        { name: 'Per Sq. Ft. Labor Estimate', nameBn: 'প্রতি বর্গফুট রঙের কাজ (ডেমো)', priceAmount: 18, priceLabel: '৳১৮/বর্গফুট থেকে (ডেমো)', unit: 'প্রতি বর্গফুট', isDemoPrice: true },
+        { name: 'Single Room Repainting', nameBn: 'সিঙ্গেল রুম রিপেইন্টিং', priceAmount: 2800, priceLabel: '৳২,৮০০ থেকে (ডেমো)', unit: 'রুমের সাইজ অনুযায়ী', isDemoPrice: true },
+      ],
+      startingPrice: 1800,
+      isDemoPrice: true,
+      estimatedDuration: '১–৪ দিন',
+      propertyTypes: ['Residential', 'Commercial'],
+      benefits: ['পরিপাটি ফিনিশিং ও পরিষ্কার হস্তান্তর', 'অভিজ্ঞ পেইন্টার টিম'],
+      faqs: standardFaqs('ওয়াল পেইন্টিং'),
+      icon: 'paintbrush',
+      illustrationType: 'painting',
+      skillTags: ['রং ও পেইন্টিং', 'ইনটেরিয়র'],
+      featured: true,
+      isDraftContent: false,
+      displayOrder: 13,
     },
     {
       category: c2,
@@ -584,15 +506,18 @@ function buildServicesData(categoryMap) {
       nameEn: 'General Repairs & Property Maintenance',
       slug: 'general-repairs-property-maintenance',
       description:
-        'Editable draft: Scheduled preventive maintenance, handyman fixes, hardware tightening, and multi-trade support for homes and commercial buildings.',
+        'Doors, windows & furniture repair, minor building & structural maintenance, ceiling & wall repair, fixture & fitting replacement, and routine property maintenance.',
       descriptionBn:
-        'খসড়া বিবরণ: ফ্ল্যাট, অ্যাপার্টমেন্ট ও অফিসের নিয়মিত প্রিভেন্টিভ মেইনটেন্যান্স এবং ছোট-বড় সকল হ্যান্ডিম্যান মেরামত কাজ।',
+        'দরজা, জানালা ও ফার্নিচার মেরামত, ছোট বিল্ডিং ও স্ট্রাকচারাল মেইনটেন্যান্স, সিলিং ও দেয়াল মেরামত, ফিক্সচার পরিবর্তন এবং নিয়মিত প্রপার্টি রক্ষণাবেক্ষণ।',
       tasks: [
-        { title: 'Preventive Inspection & Multi-Trade Fixes', titleBn: 'প্রিভেন্টিভ ইন্সপেকশন ও মেরামত', description: 'একই ভিজিটে ইলেকট্রিক্যাল, প্লাম্বিং ও হার্ডওয়্যার চেকআপ।' },
-        { title: 'Doors, Hinges & Curtain Fitting', titleBn: 'দরজা, হিঞ্জ ও পর্দা ফিটিং', description: 'ড্রিলিং, শেলফ মাউন্টিং ও ফার্নিচার ফিক্সিং।' },
+        { title: 'Doors, Windows & Furniture Repair', titleBn: 'দরজা, জানালা ও ফার্নিচার মেরামত' },
+        { title: 'Minor Building & Structural Maintenance', titleBn: 'ছোট বিল্ডিং ও স্ট্রাকচারাল মেইনটেন্যান্স' },
+        { title: 'Ceiling & Wall Repair', titleBn: 'সিলিং ও ওয়াল মেরামত' },
+        { title: 'Fixture & Fitting Replacement', titleBn: 'ফিক্সচার ও ফিটিংস পরিবর্তন' },
+        { title: 'Routine Property Maintenance', titleBn: 'রুটিন প্রপার্টি মেইনটেন্যান্স' },
       ],
       pricingItems: [
-        { name: 'General Handyman Visit', nameBn: 'জেনারেল মেইনটেন্যান্স ভিজিট', priceAmount: 500, priceLabel: '৳৫০০ থেকে (ডেমো)', unit: 'প্রাথমিক লেবার', isDemoPrice: true },
+        { name: 'General Maintenance Visit', nameBn: 'জেনারেল মেইনটেন্যান্স ভিজিট', priceAmount: 500, priceLabel: '৳৫০০ থেকে (ডেমো)', unit: 'প্রাথমিক লেবার', isDemoPrice: true },
       ],
       startingPrice: 500,
       isDemoPrice: true,
@@ -604,52 +529,26 @@ function buildServicesData(categoryMap) {
       illustrationType: 'maintenance',
       skillTags: ['হ্যান্ডিম্যান', 'মেইনটেন্যান্স', 'কার্পেন্ট্রি'],
       featured: false,
-      isDraftContent: true,
-      displayOrder: 16,
-    },
-    {
-      category: c2,
-      name: 'টেকনিক্যাল সাপোর্ট সার্ভিস',
-      nameEn: 'Technical Support Services',
-      slug: 'technical-support-services',
-      description:
-        'Editable draft: CCTV mounting, TV wall mount, intercom/network cabling, geyser & appliance technical setup for offices and homes.',
-      descriptionBn:
-        'খসড়া বিবরণ: সিসিটিভি ক্যামেরা সেটআপ, টিভি ওয়াল মাউন্ট, গিজার, ইন্টারকম ও অফিসিয়াল টেকনিক্যাল ইকুইপমেন্ট সাপোর্ট।',
-      tasks: [
-        { title: 'TV Mount, Geyser & Appliance Setup', titleBn: 'টিভি মাউন্ট, গিজার ও অ্যাপ্লায়েন্স সেটআপ', description: 'নিরাপদ দেয়াল ড্রিলিং ও পাওয়ার কানেকশন।' },
-        { title: 'CCTV & Basic Network Cabling', titleBn: 'সিসিটিভি ও কেবলিং সাপোর্ট', description: 'ক্যামেরা মাউন্টিং ও ক্যাবল ম্যানেজমেন্ট।' },
-      ],
-      pricingItems: [
-        { name: 'TV Wall Mounting / Geyser Setup', nameBn: 'টিভি মাউন্ট / গিজার সেটআপ', priceAmount: 600, priceLabel: '৳৬০০ থেকে (ডেমো)', unit: 'প্রতি ডিভাইস', isDemoPrice: true },
-      ],
-      startingPrice: 600,
-      isDemoPrice: true,
-      estimatedDuration: '১–২ ঘণ্টা',
-      propertyTypes: ['Residential', 'Commercial', 'New Construction'],
-      benefits: ['আধুনিক টুলস ব্যবহার', 'পরিপাটি ক্যাবলিং'],
-      faqs: standardFaqs('টেকনিক্যাল সাপোর্ট'),
-      icon: 'cpu',
-      illustrationType: 'tech-support',
-      skillTags: ['ইনস্টলেশন', 'টেকনিক্যাল সাপোর্ট', 'ইলেকট্রিক্যাল'],
-      featured: false,
-      isDraftContent: true,
-      displayOrder: 17,
+      isDraftContent: false,
+      displayOrder: 14,
     },
 
-    // ================= CATEGORY 03: NEW CONSTRUCTION & INSTALLATION =================
+    // ================= 03. NEW CONSTRUCTION & INSTALLATION (7 Services) =================
     {
       category: c3,
       name: 'ইলেকট্রিক্যাল ওয়্যারিং ও লাইন ইনস্টলেশন',
       nameEn: 'Electrical Wiring & Line Installation',
       slug: 'electrical-wiring-line-installation',
       description:
-        'Editable draft: Complete concealed/surface wiring, main distribution board (MDB/SDB) setup, earthing, and load planning for new buildings.',
+        'Complete building electrical wiring, main power line installation, DB & MCB setup, switch/socket & lighting installation, and fan & fixture installation.',
       descriptionBn:
-        'খসড়া বিবরণ: নতুন নির্মাণাধীন ভবন, ফ্ল্যাট বা অফিসের সম্পূর্ণ ইলেকট্রিক্যাল ওয়্যারিং, এসডিবি-এমডিবি সেটআপ, আর্থিং ও লাইন ইনস্টলেশন।',
+        'নতুন ভবনের সম্পূর্ণ ইলেকট্রিক্যাল ওয়্যারিং, মেইন পাওয়ার লাইন ইনস্টলেশন, ডিবি ও এমসিবি সেটআপ, সুইচ, সকেট, লাইটিং ও ফ্যান ইনস্টলেশন।',
       tasks: [
-        { title: 'Full Concealed & Conduit Wiring', titleBn: 'সম্পূর্ণ কনসিলড ও কন্ডুইট ওয়্যারিং', description: 'নিরাপদ কেবল সাইজিং ও ফেজ ব্যালেন্সিং।' },
-        { title: 'Distribution Board & Earthing Setup', titleBn: 'ডিস্ট্রিবিউশন বোর্ড ও আর্থিং স্থাপন', description: 'মেইন প্যানেল ও সার্কিট প্রোটেকশন সেটআপ।' },
+        { title: 'Complete Building Electrical Wiring', titleBn: 'সম্পূর্ণ ভবনের ইলেকট্রিক্যাল ওয়্যারিং' },
+        { title: 'Main Power Line Installation', titleBn: 'মেইন পাওয়ার লাইন ইনস্টলেশন' },
+        { title: 'Distribution Board (DB) & MCB Setup', titleBn: 'ডিবি ও এমসিবি সেটআপ' },
+        { title: 'Switch, Socket & Lighting Installation', titleBn: 'সুইচ, সকেট ও লাইটিং ইনস্টলেশন' },
+        { title: 'Fan & Electrical Fixture Installation', titleBn: 'ফ্যান ও ইলেকট্রিক্যাল ফিক্সচার ইনস্টলেশন' },
       ],
       pricingItems: [
         { name: 'New Point Wiring Estimate', nameBn: 'নতুন পয়েন্ট ওয়্যারিং (ডেমো)', priceAmount: 350, priceLabel: '৳৩৫০/পয়েন্ট থেকে (ডেমো)', unit: 'প্রতি পয়েন্ট', isDemoPrice: true },
@@ -664,8 +563,8 @@ function buildServicesData(categoryMap) {
       illustrationType: 'construction-electrical',
       skillTags: ['ইলেকট্রিক্যাল', 'ওয়্যারিং', 'কনস্ট্রাকশন'],
       featured: true,
-      isDraftContent: true,
-      displayOrder: 18,
+      isDraftContent: false,
+      displayOrder: 15,
     },
     {
       category: c3,
@@ -673,15 +572,18 @@ function buildServicesData(categoryMap) {
       nameEn: 'Plumbing & Water Supply Line Installation',
       slug: 'plumbing-water-supply-line-installation',
       description:
-        'Editable draft: Complete water supply, drainage, riser pipe, overhead tank connection, and sanitary rough-in for newly constructed properties.',
+        'Complete water supply line setup, bathroom & kitchen plumbing installation, drainage & wastewater line installation, water tank & pump connection, and sanitary pipeline installation.',
       descriptionBn:
-        'খসড়া বিবরণ: নতুন ভবনের সম্পূর্ণ ওয়াটার সাপ্লাই, ড্রেইনেজ পাইপলাইন, ট্যাংক ও মোটর কানেকশন এবং স্যানিটারি রাফ-ইন ইনস্টলেশন।',
+        'সম্পূর্ণ ওয়াটার সাপ্লাই লাইন সেটআপ, বাথরুম ও কিচেন প্লাম্বিং, ড্রেইনেজ ও বর্জ্য পানি লাইন, ওয়াটার ট্যাংক ও পাম্প সংযোগ এবং স্যানিটারি পাইপলাইন ইনস্টলেশন।',
       tasks: [
-        { title: 'Cold & Hot Water Pipeline Rough-In', titleBn: 'ঠান্ডা ও গরম পানির পাইপলাইন স্থাপন', description: 'প্রেসার টেস্টেড কনসিলড ও আউটলেট লাইন।' },
-        { title: 'Sanitary & Drainage Line Setup', titleBn: 'স্যানিটারি ও ড্রেইনেজ লাইন সেটআপ', description: 'সঠিক স্লোপ ও রাইজার সংযোগ।' },
+        { title: 'Complete Water Supply Line Setup', titleBn: 'সম্পূর্ণ ওয়াটার সাপ্লাই লাইন সেটআপ' },
+        { title: 'Bathroom & Kitchen Plumbing Installation', titleBn: 'বাথরুম ও কিচেন প্লাম্বিং ইনস্টলেশন' },
+        { title: 'Drainage & Wastewater Line Installation', titleBn: 'ড্রেইনেজ ও বর্জ্য পানি লাইন ইনস্টলেশন' },
+        { title: 'Water Tank & Pump Connection', titleBn: 'ওয়াটার ট্যাংক ও পাম্প সংযোগ' },
+        { title: 'Sanitary Pipeline Installation', titleBn: 'স্যানিটারি পাইপলাইন ইনস্টলেশন' },
       ],
       pricingItems: [
-        { name: 'Bathroom Full Plumbing Rough-In', nameBn: 'বাথরুম সম্পূর্ণ প্লাম্বিং ইনস্টলেশন (ডেমো)', priceAmount: 4500, priceLabel: '৳৪,৫০০ থেকে (ডেমো)', unit: 'প্রতি বাথরুম', isDemoPrice: true },
+        { name: 'Bathroom Full Plumbing Installation', nameBn: 'বাথরুম সম্পূর্ণ প্লাম্বিং ইনস্টলেশন (ডেমো)', priceAmount: 4500, priceLabel: '৳৪,৫০০ থেকে (ডেমো)', unit: 'প্রতি বাথরুম', isDemoPrice: true },
       ],
       startingPrice: 4500,
       isDemoPrice: true,
@@ -693,8 +595,8 @@ function buildServicesData(categoryMap) {
       illustrationType: 'construction-plumbing',
       skillTags: ['প্লাম্বিং', 'স্যানিটারি', 'কনস্ট্রাকশন'],
       featured: false,
-      isDraftContent: true,
-      displayOrder: 19,
+      isDraftContent: false,
+      displayOrder: 16,
     },
     {
       category: c3,
@@ -702,12 +604,14 @@ function buildServicesData(categoryMap) {
       nameEn: 'Stainless Steel (SS) & Thai Aluminium Works',
       slug: 'ss-thai-aluminium-works',
       description:
-        'Editable draft: Custom SS balcony/stair railings, safety grilles, Thai aluminium sliding windows, doors, and commercial partitions.',
+        'Thai aluminium window & door installation, aluminium frame & partition installation, stainless steel (SS) fabrication & fitting, and aluminium & SS repair/replacement.',
       descriptionBn:
-        'খসড়া বিবরণ: নতুন ফ্ল্যাট ও ভবনের স্টেইনলেস স্টিল (SS) সিঁড়ি ও বারান্দার রেলিং, থাই অ্যালুমিনিয়াম দরজা-জানালা ও পার্টিশন কাজ।',
+        'থাই অ্যালুমিনিয়াম জানালা ও দরজা ইনস্টলেশন, অ্যালুমিনিয়াম ফ্রেম ও পার্টিশন, স্টেইনলেস স্টিল (SS) ফ্যাব্রিকেশন ও ফিটিং এবং মেরামত।',
       tasks: [
-        { title: 'Thai Aluminium Window & Partition', titleBn: 'থাই অ্যালুমিনিয়াম জানালা ও পার্টিশন', description: 'স্লাইডিং জানালা, ক্যাসমেন্ট ও অফিস পার্টিশন তৈরি ও স্থাপন।' },
-        { title: 'SS Railing & Safety Fabrication', titleBn: 'এসএস রেলিং ও গ্রিল ফ্যাব্রিকেশন', description: '৩০৪ গ্রেড বা স্ট্যান্ডার্ড এসএস রেলিং ওয়েল্ডিং ও পলিশিং।' },
+        { title: 'Thai Aluminium Window & Door Installation', titleBn: 'থাই অ্যালুমিনিয়াম জানালা ও দরজা ইনস্টলেশন' },
+        { title: 'Aluminium Frame & Partition Installation', titleBn: 'অ্যালুমিনিয়াম ফ্রেম ও পার্টিশন ইনস্টলেশন' },
+        { title: 'Stainless Steel (SS) Fabrication & Fitting', titleBn: 'স্টেইনলেস স্টিল (SS) ফ্যাব্রিকেশন ও ফিটিং' },
+        { title: 'Aluminium & SS Repair and Replacement', titleBn: 'অ্যালুমিনিয়াম ও এসএস মেরামত ও পরিবর্তন' },
       ],
       pricingItems: [
         { name: 'Thai / SS Fabrication Survey', nameBn: 'সাইট মেজারমেন্ট ও কোটেশন', priceAmount: 500, priceLabel: '৳৫০০ থেকে (ডেমো)', unit: 'সাইজ ও মেটেরিয়াল অনুযায়ী', isDemoPrice: true },
@@ -722,8 +626,8 @@ function buildServicesData(categoryMap) {
       illustrationType: 'ss-aluminium',
       skillTags: ['থাই অ্যালুমিনিয়াম', 'এসএস ওয়ার্কস', 'কনস্ট্রাকশন'],
       featured: false,
-      isDraftContent: true,
-      displayOrder: 20,
+      isDraftContent: false,
+      displayOrder: 17,
     },
     {
       category: c3,
@@ -731,12 +635,15 @@ function buildServicesData(categoryMap) {
       nameEn: 'Glass Installation & Fitting',
       slug: 'glass-installation-fitting',
       description:
-        'Editable draft: Tempered glass doors, office glass partitions, shower cubicles, and facade glass fitting for new properties.',
+        'Glass door & window installation, glass partition installation, shower glass installation, glass fitting & finishing, and custom glass installation.',
       descriptionBn:
-        'খসড়া বিবরণ: নতুন ভবন ও অফিসের টেম্পার্ড গ্লাস ডোর, গ্লাস পার্টিশন, শাওয়ার এনক্লোজার ও মিরর ফিটিং।',
+        'গ্লাস ডোর ও জানালা ইনস্টলেশন, গ্লাস পার্টিশন, শাওয়ার গ্লাস এনক্লোজার, গ্লাস ফিটিং ও ফিনিশিং এবং কাস্টম গ্লাস ইনস্টলেশন।',
       tasks: [
-        { title: 'Tempered Glass Partition & Doors', titleBn: 'টেম্পার্ড গ্লাস পার্টিশন ও ডোর', description: 'ফ্লোর স্প্রিং, প্যাচ ফিটিং ও নিরাপদ মাউন্টিং।' },
-        { title: 'Shower Enclosure & Mirror Fitting', titleBn: 'শাওয়ার গ্লাস ও মিরর ফিটিং', description: 'ওয়াটারপ্রুফ সিল ও স্টেইনলেস হার্ডওয়্যার ফিটিং।' },
+        { title: 'Glass Door & Window Installation', titleBn: 'গ্লাস ডোর ও জানালা ইনস্টলেশন' },
+        { title: 'Glass Partition Installation', titleBn: 'গ্লাস পার্টিশন ইনস্টলেশন' },
+        { title: 'Shower Glass Installation', titleBn: 'শাওয়ার গ্লাস ইনস্টলেশন' },
+        { title: 'Glass Fitting & Finishing', titleBn: 'গ্লাস ফিটিং ও ফিনিশিং' },
+        { title: 'Custom Glass Installation', titleBn: 'কাস্টম গ্লাস ইনস্টলেশন' },
       ],
       pricingItems: [
         { name: 'Glass Fitting Installation Visit', nameBn: 'গ্লাস ফিটিং ইনস্টলেশন (ডেমো)', priceAmount: 1500, priceLabel: '৳১,৫০০ থেকে (ডেমো)', unit: 'লেবার ও মেজারমেন্ট', isDemoPrice: true },
@@ -751,8 +658,8 @@ function buildServicesData(categoryMap) {
       illustrationType: 'glass-fitting',
       skillTags: ['গ্লাস', 'থাই অ্যালুমিনিয়াম', 'কনস্ট্রাকশন'],
       featured: false,
-      isDraftContent: true,
-      displayOrder: 21,
+      isDraftContent: false,
+      displayOrder: 18,
     },
     {
       category: c3,
@@ -760,12 +667,15 @@ function buildServicesData(categoryMap) {
       nameEn: 'Interior & Exterior Painting',
       slug: 'new-construction-interior-exterior-painting',
       description:
-        'Editable draft: Complete new-wall priming, putty, sanding, interior plastic/luxury paint, and weather-resistant exterior painting.',
+        'New building painting, interior & exterior wall finishing, putty & surface preparation, primer & paint application, and final painting & touch-ups.',
       descriptionBn:
-        'খসড়া বিবরণ: নতুন নির্মিত ভবনের দেয়ালে সিলার, পুটিং, গ্রাইন্ডিং এবং ইনটেরিয়র ও এক্সটেরিয়র পূর্ণাঙ্গ পেইন্টিং।',
+        'নতুন ভবনের পেইন্টিং, ইনটেরিয়র ও এক্সটেরিয়র ওয়াল ফিনিশিং, পুটিং ও সারফেস প্রস্তুতি, প্রাইমার ও পেইন্ট অ্যাপ্লিকেশন এবং ফাইনাল টাচ-আপ।',
       tasks: [
-        { title: 'New Wall Priming & Putty Finishing', titleBn: 'নতুন দেয়াল প্রাইমিং ও পুটিং ফিনিশিং', description: 'মসৃণ দেয়ালের জন্য ডাবল কোট পুটিং ও স্যান্ডিং।' },
-        { title: 'Full Interior & Exterior Coating', titleBn: 'ইনটেরিয়র ও এক্সটেরিয়র কোট পেইন্টিং', description: 'স্থায়িত্ব ও রঙের উজ্জ্বলতা নিশ্চিত করা।' },
+        { title: 'New Building Painting', titleBn: 'নতুন বিল্ডিং পেইন্টিং' },
+        { title: 'Interior & Exterior Wall Finishing', titleBn: 'ইনটেরিয়র ও এক্সটেরিয়র ওয়াল ফিনিশিং' },
+        { title: 'Putty & Surface Preparation', titleBn: 'পুটিং ও সারফেস প্রস্তুতি' },
+        { title: 'Primer & Paint Application', titleBn: 'প্রাইমার ও পেইন্ট অ্যাপ্লিকেশন' },
+        { title: 'Final Painting & Touch-ups', titleBn: 'ফাইনাল পেইন্টিং ও টাচ-আপ' },
       ],
       pricingItems: [
         { name: 'New Wall Painting (Per Sq. Ft.)', nameBn: 'নতুন দেয়াল পেইন্টিং (ডেমো)', priceAmount: 22, priceLabel: '৳২২/বর্গফুট থেকে (ডেমো)', unit: 'প্রতি বর্গফুট', isDemoPrice: true },
@@ -780,8 +690,8 @@ function buildServicesData(categoryMap) {
       illustrationType: 'new-painting',
       skillTags: ['রং ও পেইন্টিং', 'কনস্ট্রাকশন'],
       featured: false,
-      isDraftContent: true,
-      displayOrder: 22,
+      isDraftContent: false,
+      displayOrder: 19,
     },
     {
       category: c3,
@@ -789,12 +699,15 @@ function buildServicesData(categoryMap) {
       nameEn: 'Interior Decoration & Finishing',
       slug: 'interior-decoration-finishing',
       description:
-        'Editable draft: Complete interior woodwork, wardrobes, modular kitchen cabinets, ceiling, and decorative lighting finishing for new apartments and offices.',
+        'Residential & commercial interior work, false ceiling design & installation, wall & ceiling finishing, kitchen & bathroom finishing, and interior fixtures & decorative fittings.',
       descriptionBn:
-        'খসড়া বিবরণ: নতুন ফ্ল্যাট ও অফিসের মডুলার কিচেন, ওয়াল ক্যাবিনেট, সিলিং, লাইটিং ও সম্পূর্ণ ইনটেরিয়র ফিনিশিং।',
+        'বাসা ও অফিসের পূর্ণাঙ্গ ইনটেরিয়র কাজ, ফলস সিলিং ডিজাইন ও ইনস্টলেশন, দেয়াল ও সিলিং ফিনিশিং, কিচেন ও বাথরুম ফিনিশিং এবং ডেকোরেটিভ ফিটিংস।',
       tasks: [
-        { title: 'Modular Kitchen & Wardrobe Setup', titleBn: 'মডুলার কিচেন ও ওয়ারড্রোব স্থাপন', description: 'HPL/বোর্ড দিয়ে কাস্টম স্টোরেজ সলিউশন।' },
-        { title: 'Ceiling, Lighting & Wall Finishing', titleBn: 'সিলিং, লাইটিং ও ওয়াল ফিনিশিং', description: 'হ্যান্ডওভারের জন্য চূড়ান্ত ফিনিশিং।' },
+        { title: 'Residential & Commercial Interior Work', titleBn: 'রেসিডেনশিয়াল ও কমার্শিয়াল ইনটেরিয়র কাজ' },
+        { title: 'False Ceiling Design & Installation', titleBn: 'ফলস সিলিং ডিজাইন ও ইনস্টলেশন' },
+        { title: 'Wall & Ceiling Finishing', titleBn: 'ওয়াল ও সিলিং ফিনিশিং' },
+        { title: 'Kitchen & Bathroom Finishing', titleBn: 'কিচেন ও বাথরুম ফিনিশিং' },
+        { title: 'Interior Fixtures & Decorative Fittings', titleBn: 'ইনটেরিয়র ফিক্সচার ও ডেকোরেটিভ ফিটিংস' },
       ],
       pricingItems: [
         { name: 'Interior Finishing Consultation', nameBn: 'ইনটেরিয়র কনসালটেশন ও এস্টিমেট (ডেমো)', priceAmount: 1000, priceLabel: '৳১,০০০ (ডেমো)', unit: 'প্রজেক্ট অনুযায়ী', isDemoPrice: true },
@@ -809,21 +722,23 @@ function buildServicesData(categoryMap) {
       illustrationType: 'interior-finishing',
       skillTags: ['ইনটেরিয়র', 'কার্পেন্ট্রি', 'কনস্ট্রাকশন'],
       featured: false,
-      isDraftContent: true,
-      displayOrder: 23,
+      isDraftContent: false,
+      displayOrder: 20,
     },
     {
       category: c3,
-      name: 'অন্যান্য কনস্ট্রাকশন-রিলেটেড টেকনিক্যাল ওয়ার্কস',
-      nameEn: 'Other Construction-Related Technical Works',
-      slug: 'other-construction-technical-works',
+      name: 'অন্যান্য কনস্ট্রাকশন-রিলেটেড টেকনিক্যাল সার্ভিস',
+      nameEn: 'Other Construction-Related Technical Services',
+      slug: 'other-construction-technical-services',
       description:
-        'Editable draft: Waterproofing, damp proofing, tile grouting, core cutting, AC piping concealment, and custom pre-handover technical works.',
+        'Building maintenance & repair, renovation & finishing support, additional electrical & plumbing works, and customized construction-related solutions.',
       descriptionBn:
-        'খসড়া বিবরণ: ছাদ ও বাথরুম ওয়াটারপ্রুফিং, টাইলস গ্রাউটিং, এসি কনসিলড পাইপিং ও হ্যান্ডওভার-পূর্ব কারিগরি সহায়তা।',
+        'বিল্ডিং মেইনটেন্যান্স ও মেরামত, রেনোভেশন ও ফিনিশিং সাপোর্ট, অতিরিক্ত ইলেকট্রিক্যাল ও প্লাম্বিং কাজ এবং কাস্টমাইজড নির্মাণ-সম্পর্কিত কারিগরি সমাধান।',
       tasks: [
-        { title: 'Waterproofing & Damp Proofing', titleBn: 'ওয়াটারপ্রুফিং ও ড্যাম্প প্রুফিং', description: 'ছাদ, বাথরুম ও পানির ট্যাংকের লিকেজ প্রতিরোধ।' },
-        { title: 'AC Concealed Piping & Technical Prep', titleBn: 'এসি কনসিলড পাইপিং ও টেকনিক্যাল প্রস্তুতি', description: 'প্লাস্টারের আগে বা হ্যান্ডওভারের সময় কারিগরি কাজ।' },
+        { title: 'Building Maintenance & Repair', titleBn: 'বিল্ডিং মেইনটেন্যান্স ও মেরামত' },
+        { title: 'Renovation & Finishing Support', titleBn: 'রেনোভেশন ও ফিনিশিং সাপোর্ট' },
+        { title: 'Additional Electrical & Plumbing Works', titleBn: 'অতিরিক্ত ইলেকট্রিক্যাল ও প্লাম্বিং কাজ' },
+        { title: 'Customized Construction-Related Solutions', titleBn: 'কাস্টমাইজড কনস্ট্রাকশন-রিলেটেড সলিউশন' },
       ],
       pricingItems: [
         { name: 'Technical Site Inspection', nameBn: 'টেকনিক্যাল সাইট ইন্সপেকশন (ডেমো)', priceAmount: 600, priceLabel: '৳৬০০ (ডেমো)', unit: 'প্রতি ভিজিট', isDemoPrice: true },
@@ -833,17 +748,15 @@ function buildServicesData(categoryMap) {
       estimatedDuration: 'কাজের ধরন অনুযায়ী',
       propertyTypes: ['New Construction', 'Commercial'],
       benefits: ['হ্যান্ডওভার-পূর্ব টেকনিক্যাল চেকলিস্ট', 'অভিজ্ঞ টিম'],
-      faqs: standardFaqs('কনস্ট্রাকশন টেকনিক্যাল ওয়ার্কস'),
+      faqs: standardFaqs('কনস্ট্রাকশন টেকনিক্যাল সার্ভিস'),
       icon: 'hard-hat',
       illustrationType: 'construction-tech',
       skillTags: ['কনস্ট্রাকশন', 'ওয়াটারপ্রুফিং', 'এসি সার্ভিস'],
       featured: false,
-      isDraftContent: true,
-      displayOrder: 24,
+      isDraftContent: false,
+      displayOrder: 21,
     },
   ];
-
-  return services;
 }
 
 function buildTechniciansData(categoryMap) {
@@ -997,7 +910,7 @@ const DEFAULT_SETTINGS = {
   taglineBn: 'আপনার প্রয়োজনে, আমরা হাজির',
   taglineEn: 'Complete Home & Property Solutions',
   announcementText:
-    'নমুনা মূল্য ও ডেমো প্রোফাইল প্রদর্শিত | মেরামত • রক্ষণাবেক্ষণ • নির্মাণ কারিগরি সেবা | ৫ দিনের ফ্রি সার্ভিস গ্যারান্টি',
+    'One Call. Complete Property Solutions | মেরামত • রক্ষণাবেক্ষণ • নির্মাণ কারিগরি সেবা | ৫ দিনের ফ্রি সার্ভিস গ্যারান্টি',
   phone: '01712-345678',
   whatsapp: '8801712345678',
   email: 'info@rabbitservice.bd',
@@ -1035,7 +948,12 @@ const DEFAULT_SETTINGS = {
   },
 };
 
-async function seedCatalogIfEmpty() {
+async function seedCatalogIfEmpty({ resetCatalog = false } = {}) {
+  if (resetCatalog) {
+    await Service.deleteMany({});
+    await ServiceCategory.deleteMany({});
+  }
+
   const existingCatCount = await ServiceCategory.countDocuments();
   let categoryMap = {};
 
@@ -1056,7 +974,6 @@ async function seedCatalogIfEmpty() {
     const servicesData = buildServicesData(categoryMap);
     const createdServices = await Service.insertMany(servicesData);
 
-    // Link related services within each category
     const byCategory = {};
     for (const svc of createdServices) {
       const catKey = String(svc.category);
