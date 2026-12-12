@@ -66,7 +66,7 @@ export const AdminLayout: React.FC = () => {
                 className={({ isActive }) =>
                   `min-h-[44px] px-3.5 rounded-xl flex items-center gap-3 text-sm font-medium transition-colors ${
                     isActive
-                      ? 'bg-[#FF5A1F] text-white'
+                      ? 'bg-[#5B14E8] text-white'
                       : 'text-gray-300 hover:bg-white/10 hover:text-white'
                   }`
                 }
@@ -133,7 +133,7 @@ export const AdminLayout: React.FC = () => {
             </button>
             <h1 className="font-heading font-bold text-lg text-[#15181E]">Rabbit Service — অ্যাডমিন</h1>
           </div>
-          <span className="px-3 py-1 rounded-full bg-[#DFF1F5] text-[#0F4C5C] text-xs font-bold uppercase">
+          <span className="px-3 py-1 rounded-full bg-[#DFF1F5] text-[#0F1448] text-xs font-bold uppercase">
             {admin?.role}
           </span>
         </header>
